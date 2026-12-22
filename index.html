@@ -302,8 +302,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
       <a id="foot-phone" href="tel:+919876543210">+91 98765 43210</a>
     </div>
     <div>
-      <b>Admin</b>
-      <a href="admin.html">Control panel →</a>
+      <b>Policies</b>
+      <a href="policies.html#privacy">Privacy Policy</a>
+      <a href="policies.html#refund">Refund Policy</a>
+      <a href="policies.html#shipping">Shipping Policy</a>
+      <a href="policies.html#terms">Terms &amp; Conditions</a>
+      <a href="admin.html" style="margin-top:10px;opacity:.75">Control panel →</a>
     </div>
   </div>
   <p style="border-top:1px solid var(--line);padding-top:18px;margin:0">© <span id="yr"></span> <span id="foot-copy-brand">Pausa</span>. Powered by Supabase (Razorpay payment gateway ready to connect).</p>
@@ -343,7 +347,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
           <option value="UPI">UPI (GPay / PhonePe)</option>
           <option value="Card">Debit / Credit Card</option>
           <option value="NetBanking">Net Banking</option>
-          <option value="COD" id="opt-cod">Cash on Delivery</option>
         </select>
       </div>
     </div>
@@ -513,8 +516,6 @@ function syncOrderForm(){
   const p=getSelectedProduct();
   if(!p)return;
   $('ad').hidden=!p.needsShipping;
-  $('opt-cod').disabled=!p.needsShipping;
-  if(!p.needsShipping && $('pay').value==='COD') $('pay').value='UPI';
   const sub=p.price*qty;
   const ship=(p.needsShipping && Number(data.settings.shippingCost)>0 && (Number(data.settings.freeShippingThreshold)<=0 || sub<Number(data.settings.freeShippingThreshold)))
     ? Number(data.settings.shippingCost) : 0;
