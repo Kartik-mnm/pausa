@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausa — A guided journal for ten quiet minutes a day</title>
+<meta name="description" content="Pausa gives you a prompt, a page and a pause. Choose the instant PDF soft copy or the printed hardcopy shipped across India.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111;--ink:#f5f5f5;--mute:#b3b3b3;--card:#1c1c1c;--line:#303030;--y:#fce94a;--red:#e8262b;--green:#34d399;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+nav,section,footer{padding:72px max(22px,calc((100% - 1000px)/2))}
+nav{position:sticky;top:0;z-index:20;background:#111e;backdrop-filter:blur(10px);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+.links{display:flex;align-items:center;gap:26px;font-size:13px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;width:42px;height:42px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.mobile-menu{display:none;position:fixed;inset:65px 0 0 0;z-index:19;background:#111f;backdrop-filter:blur(12px);padding:28px 22px;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a,.mobile-menu button.m-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 17px "DM Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+@media(max-width:760px){.links{display:none}.menu-btn{display:grid}.nav-track-desktop{display:none}}
+.logo{font:italic 500 20px Fraunces,Georgia,serif;white-space:nowrap}
+.logo:before{content:"●";color:var(--red);font-size:11px;margin-right:8px;font-style:normal}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h1{font-size:clamp(44px,8vw,76px)}
+h2{font-size:clamp(28px,4.5vw,40px)}
+h3{font-size:19px}
+em{font-style:italic}
+p{color:var(--mute);margin:0 0 14px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.tag:before{content:"■ ";font-size:8px;vertical-align:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff;border-radius:6px;padding:12px 24px;background:#fff;color:#111;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer;min-height:44px;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.ghost:hover{border-color:var(--red)}
+.btn-sm{padding:8px 14px;min-height:38px;font-size:13px}
+.y{background:var(--y);color:#111}
+.y p{color:#2d2d2d}
+.y .tag{color:#111}
+.y .btn{background:#111;border-color:#111;color:#fff}
+.y .btn.ghost{background:none;color:#111;border-color:#1115}
+.y .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.c{text-align:center}
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:56px}
+.hero>*{position:relative;z-index:2}
+.hero>.hbg{position:absolute;z-index:0}
+.hero h1{text-shadow:0 2px 24px #0008}
+.hero p{color:#e6e6e6;max-width:500px;margin:0 auto 24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-row .btn{min-width:170px;min-height:48px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:22px;font-size:12px;color:var(--mute)}
+.trust b{color:var(--red)}
+.covers{display:flex;justify-content:center;padding:50px 0 30px;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.covers,.hbg{animation:none!important}}
+.book{width:min(30%,190px);aspect-ratio:3/4.4;border-radius:3px 8px 8px 3px;margin:0 -1%;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font:italic 500 clamp(15px,3vw,26px)/1.1 Fraunces,Georgia,serif;box-shadow:0 20px 40px #0006;position:relative}
+.book:before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:#0002}
+.b1{background:#fdd3d8;color:#e8262b;transform:rotate(-6deg) translateY(16px)}
+.b2{background:#74b3e0;color:#fff;z-index:2;transform:scale(1.12)}
+.b3{background:#c9e8cf;color:#1d6b2e;transform:rotate(6deg) translateY(16px)}
+.hbg{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fce94a33,transparent 45%),radial-gradient(circle at 80% 70%,#e8262b33,transparent 45%),#111;background-size:140% 140%;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 100%}}
+.hbg video{width:100%;height:100%;object-fit:cover;display:block}
+.hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(#111a,#111d)}
+.cue{display:inline-grid;place-items:center;width:36px;height:36px;margin:34px auto 0;border:1px solid #fff3;border-radius:50%;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.card p{margin:0}
+.stats{padding-top:36px;padding-bottom:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .grid>div{border-left:1px solid var(--line);padding-left:22px}
+.stats .grid>div:first-child{border:0;padding:0}
+@media(max-width:600px){.stats .grid{grid-template-columns:repeat(3,1fr);gap:10px}.stats .grid>div{padding-left:12px}.big{font-size:32px!important}}
+.big{font:500 44px Fraunces,Georgia,serif;line-height:1}
+.big em{color:var(--red);font-size:26px;margin-left:4px}
+.stats p{margin:6px 0 0;font-size:13px}
+.ic{width:40px;height:40px;border-radius:8px;background:#2a2a2a;display:grid;place-items:center;margin-bottom:14px;color:var(--y);font-size:17px}
+.num{font:italic 500 40px Fraunces,Georgia,serif;color:var(--red)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.plan-card{display:flex;flex-direction:column}
+.plan-card ul{flex:1}
+.price{font:500 44px Fraunces,Georgia,serif;margin:2px 0 6px}
+.stock-note{font-size:12px;margin-bottom:12px;color:var(--mute)}
+.best .stock-note{color:#333}
+ul{padding:0;margin:0 0 20px;list-style:none;font-size:14px;color:var(--mute)}
+li{padding:5px 0}
+li:before{content:"✓ ";color:var(--red);font-weight:700}
+.best{background:var(--y);color:#111;border:0;position:relative}
+.best ul,.best p{color:#2d2d2d}
+.best .btn{background:#111;border-color:#111;color:#fff}
+.best:after{content:"RECOMMENDED";position:absolute;top:14px;right:14px;background:var(--red);color:#fff;font:700 10px "DM Sans",sans-serif;padding:4px 10px;border-radius:20px;letter-spacing:.08em}
+details{border-bottom:1px solid #11111138;padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+details p{margin:10px 0 0}
+[hidden]{display:none!important}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #fff5;border-radius:20px;padding:3px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.who{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px}
+.who small{display:block;color:var(--mute);font-size:12px}
+.av{width:34px;height:34px;border-radius:50%;background:#2d2d2d;color:var(--y);display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+.news-box{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+@media(max-width:720px){.news-box{grid-template-columns:1fr}}
+.news-form{display:flex;gap:10px}
+@media(max-width:480px){.news-form{flex-direction:column}}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
+.fcols b{display:block;color:var(--ink);margin-bottom:10px}
+.fcols a,.fcols button.f-link{display:block;margin:0 0 8px;color:var(--mute);font-size:13px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:inherit}
+.fcols a:hover,.fcols button.f-link:hover{color:var(--ink)}
+@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+footer{font-size:13px;color:var(--mute);padding-top:36px;padding-bottom:96px;border-top:1px solid var(--line)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;color:#111;font-weight:700;z-index:15;box-shadow:0 -4px 20px #0004}
+#bar .btn{background:#111;color:#fff;border-color:#111}
+@media(max-width:760px){#bar.on{display:flex}}
+/* Dialogs */
+dialog{border:1px solid var(--line);border-radius:12px;padding:26px;width:min(460px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 24px 60px #000b}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.d-head h3{margin:0}
+.d-close{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.d-close:hover,.d-close:focus-visible{color:var(--ink);border-color:var(--ink);background:#2a2a2a}
+input,select,textarea{width:100%;margin-bottom:4px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
+.err{color:#ff6b6b;font-size:12px;min-height:16px;margin-bottom:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.qty-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;height:44px}
+.qty-box button{width:40px;height:100%;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.qty-box button:hover{background:#252525}
+.qty-box span{flex:1;text-align:center;font-weight:700}
+.lbl{display:block;font-size:12px;color:var(--mute);margin-bottom:5px;font-weight:500}
+.summary-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0 14px;font-size:14px}
+.summary-row{display:flex;justify-content:space-between;margin:3px 0}
+.summary-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-weight:700;font-size:16px;color:var(--y)}
+#go{width:100%}
+.pay-note{font-size:12px;color:var(--mute);margin:10px 0 0;text-align:center}
+.confirm-box{text-align:center;padding:8px 0}
+.confirm-icon{width:54px;height:54px;border-radius:50%;background:#34d39922;color:var(--green);border:1px solid #34d39966;display:grid;place-items:center;margin:0 auto 14px;font-size:24px}
+.order-id-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-family:monospace;font-size:15px;color:var(--y);margin:6px 0 14px}
+.track-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px;font-size:14px}
+.status-badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fce94a22;color:var(--y);border:1px solid #fce94a55}
+.status-badge.Shipped{background:#60a5fa22;color:#93c5fd;border-color:#60a5fa55}
+.status-badge.Delivered{background:#34d39922;color:#6ee7b7;border-color:#34d39955}
+.status-badge.Cancelled{background:#ef444422;color:#fca5a5;border-color:#ef444455}
+@media(max-width:480px){dialog{padding:20px 16px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top" id="nav-logo">Pausa</a>
+  <div class="links">
+    <a href="#inside">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#plans">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn ghost btn-sm nav-track-desktop" type="button" id="open-track">Track order</button>
+    <a class="btn btn-sm" href="#plans">Order now</a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#inside">Features</a>
+  <a href="#how">How it works</a>
+  <a href="#plans">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#reviews">Reviews</a>
+  <button class="m-link" type="button" id="m-track">Track order</button>
+  <a href="admin.html">Control panel →</a>
+</div>
+
+<section class="hero c" id="top">
+  <div class="hbg" id="hbg" aria-hidden="true"></div>
+  <p class="pill"><span style="color:var(--red)">●</span> <span id="hero-badge">Soft copy and hardcopy now available</span></p>
+  <h1><span id="hero-t1">Ten quiet minutes,</span><br><em id="hero-t2">every day.</em></h1>
+  <p id="hero-sub">Pausa gives you a prompt, a page and a pause. No blank-page pressure, just a simple daily habit that helps you think clearly.</p>
+  <div class="cta-row">
+    <a class="btn" href="#plans" id="hero-cta1">Order now</a>
+    <a class="btn ghost" href="#inside" id="hero-cta2">See what's inside</a>
+  </div>
+  <div class="trust">
+    <span><b>▢</b> Soft copy or hardcopy</span>
+    <span><b>▸</b> Shipped across India</span>
+    <span><b>◉</b> Secure online payment</span>
+  </div>
+  <a class="cue" href="#stats" aria-label="Scroll down">⌄</a>
+</section>
+
+<section class="stats" id="stats">
+  <div class="grid" id="stats-grid" style="margin:0"></div>
+</section>
+
+<section class="y">
+  <p class="tag">Why it exists</p>
+  <h2>Most journals start strong and <em>end in a drawer.</em></h2>
+  <p>A blank page asks a lot of you. Pausa asks one small question a day, so there is always somewhere to begin.</p>
+</section>
+
+<section id="inside">
+  <p class="tag">What's inside</p>
+  <h2>Everything you need, <em>nothing you don't.</em></h2>
+  <div class="grid">
+    <div class="card"><div class="ic" aria-hidden="true">✎</div><h3>Daily prompts</h3><p>One thoughtful question for each of 90 days.</p></div>
+    <div class="card"><div class="ic" aria-hidden="true">↻</div><h3>Weekly reflection</h3><p>A page each week to look back on what you wrote.</p></div>
+    <div class="card more" hidden><div class="ic" aria-hidden="true">☺</div><h3>Mood check-in</h3><p>A quick tracker to see how your days feel.</p></div>
+    <div class="card more" hidden><div class="ic" aria-hidden="true">◎</div><h3>Goal pages</h3><p>Space to set small goals and follow them.</p></div>
+  </div>
+  <button class="btn ghost" data-more=".more">See more</button>
+</section>
+
+<section class="y" id="how">
+  <p class="tag">How it works</p>
+  <h2>Three small steps, <em>one habit.</em></h2>
+  <div class="grid" style="margin:0">
+    <div><div class="num">01</div><h3>Read the prompt</h3><p>Open today's page and read the question.</p></div>
+    <div><div class="num">02</div><h3>Write freely</h3><p>Take ten quiet minutes and write whatever comes.</p></div>
+    <div><div class="num">03</div><h3>Reflect weekly</h3><p>At the end of each week, look back on your pages.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <h2>What you get</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
+        <div class="card"><h3>Soft copy</h3><ul style="margin:0"><li>PDF by email</li><li>Printable pages</li></ul></div>
+        <div class="card"><h3>Hardcopy</h3><ul style="margin:0"><li>Printed journal</li><li>Shipped in India</li><li>Soft copy included</li></ul></div>
+      </div>
+      <p>Same prompts in both versions. Pick the one you prefer.</p>
+    </div>
+    <div class="covers" style="padding:30px 0" role="img" aria-label="Journal covers">
+      <div class="book b1">write it down</div>
+      <div class="book b2">ten quiet minutes</div>
+      <div class="book b3">how are you feeling?</div>
+    </div>
+  </div>
+  <div id="plans" style="padding-top:56px">
+    <p class="tag">Pricing</p>
+    <h2>Pick the version <em>that suits you.</em></h2>
+    <div class="plans" id="plans-grid"></div>
+  </div>
+</section>
+
+<section class="y" id="faq">
+  <p class="tag">FAQ</p>
+  <h2>Questions, <em>answered.</em></h2>
+  <div id="faq-list"></div>
+</section>
+
+<section id="reviews">
+  <p class="tag">Testimonials</p>
+  <h2>What readers <em>say.</em></h2>
+  <div class="rev" id="rev"></div>
+
+  <div class="news-box">
+    <div>
+      <h3 style="margin-bottom:6px">Get a free 7-day sample PDF</h3>
+      <p style="margin:0;font-size:14px">Try Pausa before you buy. Drop your email and we'll save your spot for the sample pack.</p>
+    </div>
+    <div>
+      <form id="news-form" class="news-form" novalidate>
+        <input id="news-email" type="email" placeholder="you@example.com" aria-label="Email for free sample" style="margin:0">
+        <button class="btn" type="submit" style="white-space:nowrap">Send sample</button>
+      </form>
+      <div id="news-msg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="y c">
+  <h2>Your first page is waiting.</h2>
+  <p>Start with ten quiet minutes today.</p>
+  <div class="cta-row" id="bottom-ctas"></div>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div>
+      <p class="logo" id="foot-logo" style="color:var(--ink);margin-bottom:8px">Pausa</p>
+      <p id="foot-tagline" style="max-width:300px">A guided journal for ten quiet minutes a day.</p>
+    </div>
+    <div>
+      <b>Product</b>
+      <a href="#inside">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Pricing</a>
+    </div>
+    <div>
+      <b>Support</b>
+      <a href="#faq">FAQ</a>
+      <button class="f-link" type="button" id="foot-track">Track order</button>
+      <a id="foot-email" href="mailto:hello@pausajournal.in">hello@pausajournal.in</a>
+      <a id="foot-phone" href="tel:+919876543210">+91 98765 43210</a>
+    </div>
+    <div>
+      <b>Admin</b>
+      <a href="admin.html">Control panel →</a>
+    </div>
+  </div>
+  <p style="border-top:1px solid var(--line);padding-top:18px;margin:0">© <span id="yr"></span> <span id="foot-copy-brand">Pausa</span>. Powered by Supabase (Razorpay payment gateway ready to connect).</p>
+</footer>
+
+<div id="bar">
+  <span id="bar-text">Pausa journal from ₹499</span>
+  <button class="btn btn-sm" type="button" id="bar-btn">Order now</button>
+</div>
+
+<!-- Order Dialog -->
+<dialog id="d">
+  <div class="d-head">
+    <h3 id="d-title">Order your journal</h3>
+    <button class="d-close" type="button" id="x" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+
+  <form id="f" novalidate>
+    <label class="lbl" for="v">Version</label>
+    <select id="v" aria-label="Version"></select>
+    <div class="err"></div>
+
+    <div class="row2">
+      <div>
+        <label class="lbl">Quantity</label>
+        <div class="qty-box">
+          <button type="button" id="q-minus" aria-label="Decrease quantity">−</button>
+          <span id="q-val">1</span>
+          <button type="button" id="q-plus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="pay">Payment method</label>
+        <select id="pay" aria-label="Payment method" style="margin:0;height:44px">
+          <option value="UPI">UPI (GPay / PhonePe)</option>
+          <option value="Card">Debit / Credit Card</option>
+          <option value="NetBanking">Net Banking</option>
+          <option value="COD" id="opt-cod">Cash on Delivery</option>
+        </select>
+      </div>
+    </div>
+
+    <input id="n" aria-label="Full name" placeholder="Full name">
+    <div class="err" data-e="n"></div>
+
+    <input id="e" type="email" aria-label="Email" placeholder="Email">
+    <div class="err" data-e="e"></div>
+
+    <input id="p" type="tel" aria-label="Phone" placeholder="10-digit phone number" maxlength="10">
+    <div class="err" data-e="p"></div>
+
+    <div id="ad">
+      <textarea id="a" rows="2" aria-label="Delivery address" placeholder="Delivery address (house, street, city)"></textarea>
+      <div class="err" data-e="a"></div>
+      <input id="z" aria-label="Pin code" placeholder="6-digit pin code" maxlength="6">
+      <div class="err" data-e="z"></div>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-row"><span>Subtotal</span><span id="sum-sub">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="sum-ship">Free</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sum-tot">₹0</span></div>
+    </div>
+
+    <button class="btn" id="go" type="submit">Place order</button>
+    <p class="pay-note" id="pay-note"></p>
+  </form>
+
+  <div id="confirm-view" class="confirm-box" hidden>
+    <div class="confirm-icon">✓</div>
+    <h3>Order confirmed!</h3>
+    <p style="font-size:14px">Thank you, <strong id="c-name" style="color:var(--ink)"></strong>. Your demo order has been saved and is now visible in the Control Panel.</p>
+    <div class="order-id-pill">
+      <span id="c-id">PSA-1003</span>
+      <button type="button" id="copy-id" class="btn ghost btn-sm" style="padding:2px 8px;min-height:26px;font-size:11px">Copy</button>
+    </div>
+    <div class="summary-box" style="text-align:left">
+      <div class="summary-row"><span>Item</span><span id="c-item"></span></div>
+      <div class="summary-row"><span>Payment</span><span id="c-pay"></span></div>
+      <div class="summary-row total"><span>Amount</span><span id="c-amt"></span></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn ghost" type="button" id="c-track" style="flex:1">Track order</button>
+      <button class="btn" type="button" id="c-done" style="flex:1">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Track Order Dialog -->
+<dialog id="td">
+  <div class="d-head">
+    <h3>Track your order</h3>
+    <button class="d-close" type="button" id="tx" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <form id="track-form" novalidate>
+    <label class="lbl" for="tq">Order ID, email, or phone number</label>
+    <input id="tq" placeholder="e.g. PSA-1001 or your@email.com">
+    <button class="btn" type="submit" style="width:100%;margin-top:8px">Check status</button>
+  </form>
+  <div id="track-results"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=PausaStore.escapeHtml;
+const inr=PausaStore.formatINR;
+let data={settings:{brandName:'Pausa',tagline:'A guided journal for ten quiet minutes a day.',email:'hello@pausajournal.in',phone:'+91 98765 43210',heroVideo:'hero-bg.mp4',heroPoster:'',paymentNote:'Secure online payment via UPI, Card, or NetBanking.',shippingCost:0,freeShippingThreshold:0},hero:{badge:'Soft copy and hardcopy now available',titleLine1:'Ten quiet minutes,',titleLine2:'every day.',subtitle:'Pausa gives you a prompt, a page and a pause.',ctaPrimary:'Order now',ctaSecondary:"See what's inside"},stats:[],products:[],faqs:[],testimonials:[]};
+let qty=1;
+
+async function refreshPage(){
+  try{
+    data=await PausaStore.loadPublic();
+    renderPage();
+  }catch(e){
+    console.error('Failed to load Pausa data:',e);
+  }
+}
+
+function renderPage(){
+  const s=data.settings, h=data.hero;
+  document.title=`${s.brandName} — ${s.tagline}`;
+  $('nav-logo').textContent=s.brandName;
+  $('foot-logo').textContent=s.brandName;
+  $('foot-copy-brand').textContent=s.brandName;
+  $('foot-tagline').textContent=s.tagline;
+  $('foot-email').textContent=s.email;
+  $('foot-email').href='mailto:'+s.email;
+  $('foot-phone').textContent=s.phone;
+  $('foot-phone').href='tel:'+s.phone.replace(/[^+\d]/g,'');
+  $('yr').textContent=new Date().getFullYear();
+
+  $('hero-badge').textContent=h.badge;
+  $('hero-t1').textContent=h.titleLine1;
+  $('hero-t2').textContent=h.titleLine2;
+  $('hero-sub').textContent=h.subtitle;
+  $('hero-cta1').textContent=h.ctaPrimary;
+  $('hero-cta2').textContent=h.ctaSecondary;
+  $('pay-note').textContent=s.paymentNote;
+
+  // Hero video
+  const hb=$('hbg');
+  hb.innerHTML='';
+  if(s.heroPoster) hb.style.background=`url(${s.heroPoster}) center/cover`;
+  if(s.heroVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const vid=document.createElement('video');
+    vid.src=s.heroVideo;
+    if(s.heroPoster) vid.poster=s.heroPoster;
+    vid.autoplay=true;vid.muted=true;vid.loop=true;vid.playsInline=true;
+    hb.appendChild(vid);
+  }
+
+  // Stats
+  $('stats-grid').innerHTML=data.stats.map(st=>
+    `<div><div class="big">${esc(st.value)}${st.unit?`<em>${esc(st.unit)}</em>`:''}</div><p>${esc(st.label)}</p></div>`
+  ).join('');
+
+  // Plans
+  const minPrice=Math.min(...data.products.map(p=>Number(p.price)||0));
+  $('bar-text').textContent=`${s.brandName} journal from ${inr(minPrice)}`;
+  $('plans-grid').innerHTML=data.products.map(p=>`
+    <article class="card plan-card ${p.recommended?'best':''}">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.description)}</p>
+      <div class="price">${inr(p.price)}</div>
+      ${p.needsShipping?`<div class="stock-note">${p.stock>0?`${p.stock} copies in stock`:'Currently out of stock'}</div>`:`<div class="stock-note">Instant digital delivery</div>`}
+      <ul>${(p.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <button class="btn ${p.recommended?'':'ghost'}" data-pid="${esc(p.id)}" ${p.needsShipping&&p.stock<=0?'disabled':''} style="width:100%">
+        ${p.needsShipping&&p.stock<=0?'Out of stock':'Order now'}
+      </button>
+    </article>`).join('');
+
+  $('bottom-ctas').innerHTML=data.products.map(p=>
+    `<button class="btn ${p.recommended?'':'ghost'}" data-pid="${esc(p.id)}" ${p.needsShipping&&p.stock<=0?'disabled':''}>Order ${esc(p.name.toLowerCase())}</button>`
+  ).join('');
+
+  // Product dropdown
+  $('v').innerHTML=data.products.map(p=>
+    `<option value="${esc(p.id)}">${esc(p.name)} (${inr(p.price)})</option>`
+  ).join('');
+
+  // Bind order triggers
+  document.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>openOrder(b.dataset.pid));
+
+  // FAQs
+  $('faq-list').innerHTML=data.faqs.map(f=>
+    `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+  ).join('');
+
+  // Testimonials
+  $('rev').innerHTML=data.testimonials.length?data.testimonials.map(r=>{
+    const initials=(r.name||'R').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    return `<div class="card"><p style="color:var(--ink)">“${esc(r.text)}”</p><div class="who"><div class="av">${esc(initials)}</div><div><strong>${esc(r.name)}</strong>${r.role?`<small>${esc(r.role)}</small>`:''}</div></div></div>`;
+  }).join(''):'<p>No testimonials yet.</p>';
+}
+
+function getSelectedProduct(){
+  return data.products.find(p=>p.id===$('v').value)||data.products[0];
+}
+
+function syncOrderForm(){
+  const p=getSelectedProduct();
+  if(!p)return;
+  $('ad').hidden=!p.needsShipping;
+  $('opt-cod').disabled=!p.needsShipping;
+  if(!p.needsShipping && $('pay').value==='COD') $('pay').value='UPI';
+  const sub=p.price*qty;
+  const ship=(p.needsShipping && Number(data.settings.shippingCost)>0 && (Number(data.settings.freeShippingThreshold)<=0 || sub<Number(data.settings.freeShippingThreshold)))
+    ? Number(data.settings.shippingCost) : 0;
+  $('q-val').textContent=qty;
+  $('sum-sub').textContent=inr(sub);
+  $('sum-ship').textContent=ship>0?inr(ship):'Free';
+  $('sum-tot').textContent=inr(sub+ship);
+  $('go').textContent=`Place order · ${inr(sub+ship)}`;
+}
+
+function openOrder(pid){
+  if(!data.products.length) return;
+  qty=1;
+  if(pid) $('v').value=pid;
+  $('f').hidden=false;
+  $('confirm-view').hidden=true;
+  $('d-title').textContent='Order your journal';
+  $('go').disabled=false;
+  document.querySelectorAll('.err').forEach(el=>el.textContent='');
+  syncOrderForm();
+  $('d').showModal();
+}
+
+function bindBackdropClose(dialog){
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+  });
+}
+
+// Dialog setup
+const d=$('d'), td=$('td');
+$('x').onclick=()=>d.close();
+$('tx').onclick=()=>td.close();
+bindBackdropClose(d);
+bindBackdropClose(td);
+$('v').onchange=syncOrderForm;
+$('q-minus').onclick=()=>{if(qty>1){qty--;syncOrderForm()}};
+$('q-plus').onclick=()=>{if(qty<20){qty++;syncOrderForm()}};
+$('bar-btn').onclick=()=>openOrder(data.products[0]?.id);
+
+function err(k,m){const el=document.querySelector(`[data-e="${k}"]`);if(el)el.textContent=m;return !m}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=getSelectedProduct();
+  if(!p)return;
+  let ok=true;
+  ok&=err('n',$('n').value.trim()?'':'Please enter your full name');
+  ok&=err('e',/^\S+@\S+\.\S+$/.test($('e').value)?'':'Enter a valid email address');
+  ok&=err('p',/^\d{10}$/.test($('p').value.replace(/\D/g,''))?'':'Enter a 10-digit phone number');
+  if(p.needsShipping){
+    ok&=err('a',$('a').value.trim()?'':'Please enter your delivery address');
+    ok&=err('z',/^\d{6}$/.test($('z').value.trim())?'':'Enter a 6-digit pin code');
+  } else {
+    err('a','');err('z','');
+  }
+  if(!ok)return;
+
+  const btn=$('go');
+  const prevTxt=btn.textContent;
+  btn.disabled=true;
+  btn.textContent='Placing order…';
+  try{
+    const order=await PausaStore.placeOrder({
+      productId:p.id,
+      quantity:qty,
+      customerName:$('n').value.trim(),
+      email:$('e').value.trim(),
+      phone:$('p').value.replace(/\D/g,''),
+      address:p.needsShipping?$('a').value.trim():'',
+      pincode:p.needsShipping?$('z').value.trim():'',
+      paymentMethod:$('pay').value
+    });
+
+    await refreshPage();
+    $('c-name').textContent=order.customerName;
+    $('c-id').textContent=order.id;
+    $('c-item').textContent=`${order.productName} × ${order.quantity}`;
+    $('c-pay').textContent=order.paymentMethod;
+    $('c-amt').textContent=inr(order.amount);
+    $('f').hidden=true;
+    $('d-title').textContent='Thank you';
+    $('confirm-view').hidden=false;
+    $('f').reset();
+  }catch(ex){
+    err('z',ex.message||'Could not place order. Please try again.');
+    if(!p.needsShipping) err('p',ex.message||'Could not place order. Please try again.');
+  }finally{
+    btn.disabled=false;
+    btn.textContent=prevTxt;
+  }
+});
+
+$('copy-id').onclick=()=>{
+  navigator.clipboard?.writeText($('c-id').textContent);
+  $('copy-id').textContent='Copied';
+  setTimeout(()=>$('copy-id').textContent='Copy',1500);
+};
+$('c-done').onclick=()=>d.close();
+$('c-track').onclick=()=>{
+  const id=$('c-id').textContent;
+  d.close();
+  openTrack(id);
+};
+
+// Track order
+function openTrack(prefill){
+  $('tq').value=prefill||'';
+  $('track-results').innerHTML='';
+  td.showModal();
+  if(prefill) runTrack();
+}
+async function runTrack(){
+  const q=$('tq').value.trim();
+  const res=$('track-results');
+  if(!q){res.innerHTML='<p class="err" style="margin-top:8px">Enter an Order ID, email, or 10-digit phone number.</p>';return;}
+  res.innerHTML='<p style="color:var(--mute);font-size:13px;margin-top:10px">Searching…</p>';
+  try{
+    const hits=await PausaStore.trackOrders(q);
+    if(!hits.length){
+      res.innerHTML='<div class="track-card"><p style="margin:0">No orders found for <strong>'+esc(q)+'</strong>.</p></div>';
+      return;
+    }
+    res.innerHTML=hits.map(o=>`
+      <div class="track-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <strong style="color:var(--y);font-family:monospace">${esc(o.id)}</strong>
+          <span class="status-badge ${esc(o.status)}">${esc(o.status)}</span>
+        </div>
+        <div>${esc(o.productName)} × ${o.quantity} · <strong>${inr(o.amount)}</strong></div>
+        <div style="color:var(--mute);font-size:12px;margin-top:4px">${esc(PausaStore.formatDate(o.createdAt))} · ${esc(o.paymentMethod)}</div>
+      </div>`).join('');
+  }catch(ex){
+    res.innerHTML='<p class="err" style="margin-top:8px">'+esc(ex.message||'Could not check order status.')+'</p>';
+  }
+}
+$('track-form').onsubmit=e=>{e.preventDefault();runTrack()};
+$('open-track').onclick=()=>openTrack('');
+$('foot-track').onclick=()=>openTrack('');
+$('m-track').onclick=()=>{toggleMenu(false);openTrack('')};
+
+// Newsletter / free sample
+$('news-form').onsubmit=async e=>{
+  e.preventDefault();
+  const msg=$('news-msg');
+  msg.style.color='var(--mute)';
+  msg.textContent='Saving…';
+  const res=await PausaStore.addSubscriber($('news-email').value);
+  if(!res.ok){msg.style.color='#ff6b6b';msg.textContent=res.error;return;}
+  msg.style.color='var(--green)';
+  msg.textContent=res.duplicate?'You are already on the list!':'Saved! Check your inbox soon.';
+  $('news-email').value='';
+};
+
+// See more toggles
+document.querySelectorAll('[data-more]').forEach(b=>{
+  const t=b.dataset.t||b.textContent;
+  b.onclick=()=>{
+    const open=b.textContent==='See less';
+    document.querySelectorAll(b.dataset.more).forEach(e=>e.hidden=open);
+    b.textContent=open?t:'See less';
+  };
+});
+
+// Mobile menu
+function toggleMenu(force){
+  const m=$('mobile-menu');
+  const open=typeof force==='boolean'?force:!m.classList.contains('open');
+  m.classList.toggle('open',open);
+  $('menu-btn').setAttribute('aria-expanded',String(open));
+}
+$('menu-btn').onclick=()=>toggleMenu();
+document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>toggleMenu(false));
+
+// Sticky mobile bar
+const bar=$('bar'), plans=$('plans');let seen=false;
+new IntersectionObserver(([x])=>{seen=x.isIntersecting;bar.classList.toggle('on',!seen&&scrollY>500&&!d.open&&!td.open)},{threshold:.12}).observe(plans);
+addEventListener('scroll',()=>bar.classList.toggle('on',!seen&&scrollY>500&&!d.open&&!td.open),{passive:true});
+d.addEventListener('close',()=>bar.classList.toggle('on',!seen&&scrollY>500));
+td.addEventListener('close',()=>bar.classList.toggle('on',!seen&&scrollY>500));
+
+refreshPage();
+</script>
+</body>
+</html>

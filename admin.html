@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausa — Control Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#161616;--card:#1c1c1c;--line:#2d2d2d;--ink:#f5f5f5;--mute:#9f9f9f;--y:#fce94a;--red:#e8262b;--green:#34d399;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #fff;border-radius:6px;padding:9px 16px;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;min-height:38px;transition:.15s}
+.btn:hover{background:var(--y);border-color:var(--y);color:#111}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:#252525;color:var(--ink)}
+.btn.danger{background:none;color:#fca5a5;border-color:#7f1d1d}
+.btn.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.yellow{background:var(--y);border-color:var(--y);color:#111}
+.btn.yellow:hover{background:#fff;border-color:#fff}
+.btn-sm{padding:6px 11px;min-height:32px;font-size:12px}
+
+/* Inputs */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--mute);margin-bottom:5px;font-weight:500}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* Login */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 20%,#fce94a18,transparent 40%),radial-gradient(circle at 80% 80%,#e8262b18,transparent 40%),var(--bg)}
+.login-card{width:min(400px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px}
+.logo{font:italic 500 22px Fraunces,Georgia,serif;display:flex;align-items:center;gap:8px}
+.logo:before{content:"●";color:var(--red);font-size:11px;font-style:normal}
+
+/* Layout */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side-brand{padding:4px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.side-brand small{display:block;color:var(--mute);font-size:11px;margin-top:2px;letter-spacing:.08em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:.12s}
+.nav-item:hover{background:#222;color:var(--ink)}
+.nav-item.active{background:var(--y);color:#111;font-weight:700}
+.nav-item .badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700}
+.nav-item.active .badge{background:#111;color:var(--y)}
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+
+.main{padding:24px 28px 60px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.topbar h1{font-size:28px}
+.mob-toggle{display:none;width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none;position:fixed;inset:0 auto 0 0;width:250px;z-index:40;box-shadow:10px 0 40px #000b}
+  .sidebar.open{display:flex}
+  .mob-toggle{display:grid}
+  .main{padding:18px 16px 60px}
+}
+.mob-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:35}
+.mob-overlay.open{display:block}
+
+/* Cards & KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.kpi .label{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font:500 32px Fraunces,Georgia,serif;margin:6px 0 2px}
+.kpi .sub{font-size:12px;color:var(--mute)}
+.kpi.accent{border-color:#fce94a55;background:linear-gradient(140deg,#fce94a14,var(--card))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card-head h2{font-size:20px}
+
+.split-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--bg);margin:10px 0}
+.split-bar .s-hard{background:var(--y)}
+.split-bar .s-soft{background:var(--blue)}
+
+.table-wrap{overflow-x:auto;margin:0 -6px;padding:0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+tr:last-child td{border-bottom:0}
+.status-sel{padding:5px 8px;font-size:12px;width:auto;min-width:110px;border-radius:6px;font-weight:600}
+.mono{font-family:monospace;color:var(--y);font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:140px}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pill.Paid,.pill.Pending{background:#fce94a22;color:var(--y)}
+.pill.Shipped{background:#60a5fa22;color:#93c5fd}
+.pill.Delivered{background:#34d39922;color:#6ee7b7}
+.pill.Cancelled{background:#ef444422;color:#fca5a5}
+
+.item-row{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.item-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.toggle-row{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px}
+.toggle-row input{width:auto;margin:0}
+
+dialog{border:1px solid var(--line);border-radius:12px;padding:22px;width:min(460px,94vw);background:var(--panel);color:var(--ink);box-shadow:0 24px 60px #000b}
+dialog::backdrop{background:#000a}
+.d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.d-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
+.d-close:hover{color:var(--ink);border-color:var(--ink)}
+.detail-row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.detail-row:last-child{border:0}
+.detail-row span:first-child{color:var(--mute)}
+
+#toast{position:fixed;bottom:20px;right:20px;background:var(--y);color:#111;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:100}
+#toast.show{opacity:1;transform:translateY(0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- Supabase Auth Login Gate -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-card">
+    <div class="logo" style="margin-bottom:6px">Pausa</div>
+    <p style="color:var(--mute);margin:0 0 22px;font-size:13px">Admin Control Panel · Powered by Supabase Auth</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="le">Admin email</label>
+        <input id="le" type="email" placeholder="you@example.com" required autofocus>
+      </div>
+      <div class="field">
+        <label for="lp">Password</label>
+        <input id="lp" type="password" placeholder="Enter your password" required>
+      </div>
+      <div id="login-err" style="color:#ff6b6b;font-size:12px;min-height:18px;margin-bottom:8px"></div>
+      <button class="btn yellow" id="login-btn" type="submit" style="width:100%">Sign in</button>
+    </form>
+    <div style="text-align:center;margin-top:16px">
+      <a href="index.html" style="font-size:12px;color:var(--mute);text-decoration:underline">← Back to landing page</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div class="mob-overlay" id="mob-overlay"></div>
+<div class="app" id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="logo" id="side-logo">Pausa</div>
+      <small>Control Panel · Live DB</small>
+    </div>
+    <button class="nav-item active" data-tab="overview">Overview</button>
+    <button class="nav-item" data-tab="orders">Orders <span class="badge" id="nav-order-count">0</span></button>
+    <button class="nav-item" data-tab="products">Products &amp; Pricing</button>
+    <button class="nav-item" data-tab="content">Page Content</button>
+    <button class="nav-item" data-tab="social">FAQ &amp; Reviews</button>
+    <button class="nav-item" data-tab="subscribers">Subscribers</button>
+    <button class="nav-item" data-tab="settings">Settings</button>
+    <div class="side-foot">
+      <button class="btn ghost btn-sm" type="button" id="refresh-btn">↻ Refresh data</button>
+      <a class="btn ghost btn-sm" href="index.html" target="_blank">View live page ↗</a>
+      <button class="btn ghost btn-sm" type="button" id="logout-btn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mob-toggle" type="button" id="mob-toggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <a class="btn yellow btn-sm" href="index.html">Open landing page</a>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview">
+      <div class="kpis" id="kpi-grid"></div>
+      <div class="card">
+        <div class="card-head"><h2>Revenue Split</h2><span style="color:var(--mute);font-size:12px" id="split-meta"></span></div>
+        <div class="split-bar">
+          <div class="s-hard" id="bar-hard" style="width:50%"></div>
+          <div class="s-soft" id="bar-soft" style="width:50%"></div>
+        </div>
+        <div style="display:flex;gap:18px;font-size:12px;color:var(--mute);flex-wrap:wrap">
+          <span><strong style="color:var(--y)">■</strong> Hardcopy</span>
+          <span><strong style="color:var(--blue)">■</strong> Soft copy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Recent Orders</h2><button class="btn ghost btn-sm" type="button" onclick="switchTab('orders')">View all</button></div>
+        <div class="table-wrap" id="recent-orders"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="tab-orders" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Manage Orders</h2>
+          <button class="btn ghost btn-sm" type="button" id="export-orders">Export CSV</button>
+        </div>
+        <div class="toolbar">
+          <input id="o-search" placeholder="Search by ID, name, email, or phone…">
+          <select id="o-filter">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Paid">Paid</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap" id="orders-table"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="tab-products" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Products &amp; Pricing</h2>
+          <button class="btn yellow btn-sm" type="button" id="save-products">Save changes</button>
+        </div>
+        <div id="products-editor"></div>
+      </div>
+    </section>
+
+    <!-- PAGE CONTENT -->
+    <section id="tab-content" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Hero Section</h2>
+          <button class="btn yellow btn-sm" type="button" id="save-content">Save content</button>
+        </div>
+        <div class="field"><label>Top badge text</label><input id="c-badge"></div>
+        <div class="grid2">
+          <div class="field"><label>Headline line 1</label><input id="c-t1"></div>
+          <div class="field"><label>Headline line 2 (italic)</label><input id="c-t2"></div>
+        </div>
+        <div class="field"><label>Subtitle</label><textarea id="c-sub" rows="2"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label>Primary button label</label><input id="c-cta1"></div>
+          <div class="field"><label>Secondary button label</label><input id="c-cta2"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Stats Bar</h2></div>
+        <div class="grid3" id="stats-editor"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Contact, Shipping &amp; Media</h2></div>
+        <div class="grid2">
+          <div class="field"><label>Brand name</label><input id="s-brand"></div>
+          <div class="field"><label>Tagline</label><input id="s-tag"></div>
+          <div class="field"><label>Support email</label><input id="s-email"></div>
+          <div class="field"><label>Support phone</label><input id="s-phone"></div>
+          <div class="field"><label>Hardcopy shipping charge (₹, 0 = Free)</label><input id="s-ship" type="number" min="0"></div>
+          <div class="field"><label>Free shipping above (₹, 0 = disabled)</label><input id="s-free" type="number" min="0"></div>
+        </div>
+        <div class="field"><label>Hero background video URL / file path</label><input id="s-video"></div>
+        <div class="field"><label>Checkout payment note</label><input id="s-paynote"></div>
+      </div>
+    </section>
+
+    <!-- FAQ & REVIEWS -->
+    <section id="tab-social" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>FAQ Manager</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost btn-sm" type="button" id="add-faq">+ Add FAQ</button>
+            <button class="btn yellow btn-sm" type="button" id="save-faqs">Save FAQs</button>
+          </div>
+        </div>
+        <div id="faqs-editor"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Testimonials</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost btn-sm" type="button" id="add-rev">+ Add Review</button>
+            <button class="btn yellow btn-sm" type="button" id="save-revs">Save Reviews</button>
+          </div>
+        </div>
+        <div id="revs-editor"></div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBERS -->
+    <section id="tab-subscribers" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Free Sample Subscribers</h2>
+          <button class="btn ghost btn-sm" type="button" id="export-subs">Export CSV</button>
+        </div>
+        <div class="table-wrap" id="subs-table"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Admin Account Password</h2></div>
+        <div class="grid2" style="align-items:end">
+          <div class="field" style="margin:0"><label>New password</label><input id="new-pass" type="password" placeholder="Minimum 6 characters"></div>
+          <button class="btn yellow" type="button" id="save-pass">Update password</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Database Backup</h2></div>
+        <p style="color:var(--mute);font-size:13px;margin:0 0 14px">Connected to Supabase project <code style="color:var(--y)">nzsuughnhmhsfodjmato</code> (Mumbai · ap-south-1).</p>
+        <button class="btn ghost" type="button" id="export-json">Download JSON snapshot</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Order Details Modal -->
+<dialog id="od">
+  <div class="d-head">
+    <h3 id="od-title">Order Details</h3>
+    <button class="d-close" type="button" id="od-close" aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <div id="od-body"></div>
+</dialog>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=PausaStore.escapeHtml;
+const inr=PausaStore.formatINR;
+const STATUSES=['Pending','Paid','Shipped','Delivered','Cancelled'];
+let state=null;
+
+function toast(msg){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+function downloadFile(name,content,type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+async function initAuth(){
+  const session=await PausaStore.getSession();
+  if(!session){
+    $('login-screen').hidden=false;
+    $('app').hidden=true;
+    return;
+  }
+  const ok=await PausaStore.isAdmin();
+  if(!ok){
+    await PausaStore.signOut();
+    $('login-screen').hidden=false;
+    $('app').hidden=true;
+    $('login-err').textContent='This account is not in the admin_users allowlist.';
+    return;
+  }
+  $('login-screen').hidden=true;
+  $('app').hidden=false;
+  await refreshAdmin();
+}
+
+$('login-form').onsubmit=async e=>{
+  e.preventDefault();
+  $('login-err').textContent='';
+  const btn=$('login-btn');
+  btn.disabled=true;
+  btn.textContent='Signing in…';
+  try{
+    await PausaStore.signIn($('le').value.trim(),$('lp').value);
+    await initAuth();
+  }catch(ex){
+    $('login-err').textContent=ex.message||'Sign in failed.';
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Sign in';
+  }
+};
+
+$('logout-btn').onclick=async()=>{
+  await PausaStore.signOut();
+  $('lp').value='';
+  await initAuth();
+};
+
+$('refresh-btn').onclick=async()=>{await refreshAdmin();toast('Data refreshed');};
+
+const TITLES={overview:'Overview',orders:'Orders',products:'Products & Pricing',content:'Page Content',social:'FAQ & Reviews',subscribers:'Subscribers',settings:'Settings'};
+function switchTab(tab){
+  Object.keys(TITLES).forEach(k=>$('tab-'+k).hidden=(k!==tab));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('page-title').textContent=TITLES[tab]||'Overview';
+  closeMobMenu();
+}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+function closeMobMenu(){$('sidebar').classList.remove('open');$('mob-overlay').classList.remove('open')}
+$('mob-toggle').onclick=()=>{$('sidebar').classList.toggle('open');$('mob-overlay').classList.toggle('open')};
+$('mob-overlay').onclick=closeMobMenu;
+
+async function refreshAdmin(){
+  try{
+    state=await PausaStore.loadAdminData();
+    renderAll();
+  }catch(ex){
+    toast(ex.message||'Failed to load data');
+  }
+}
+
+function renderOverview(){
+  const activeOrders=state.orders.filter(o=>o.status!=='Cancelled');
+  const rev=activeOrders.reduce((s,o)=>s+(Number(o.amount)||0),0);
+  const hardRev=activeOrders.filter(o=>o.productId==='hard').reduce((s,o)=>s+(Number(o.amount)||0),0);
+  const pending=state.orders.filter(o=>o.status==='Pending'||o.status==='Paid').length;
+
+  $('nav-order-count').textContent=state.orders.length;
+  $('side-logo').textContent=state.settings.brandName;
+
+  $('kpi-grid').innerHTML=`
+    <div class="kpi accent"><div class="label">Total Revenue</div><div class="val">${inr(rev)}</div><div class="sub">${activeOrders.length} active orders</div></div>
+    <div class="kpi"><div class="label">Total Orders</div><div class="val">${state.orders.length}</div><div class="sub">${pending} awaiting fulfillment</div></div>
+    <div class="kpi"><div class="label">Hardcopy Revenue</div><div class="val">${inr(hardRev)}</div><div class="sub">${activeOrders.filter(o=>o.productId==='hard').length} orders</div></div>
+    <div class="kpi"><div class="label">Subscribers</div><div class="val">${state.subscribers.length}</div><div class="sub">Free sample signups</div></div>
+  `;
+
+  const hardPct=rev>0?Math.round((hardRev/rev)*100):50;
+  $('bar-hard').style.width=hardPct+'%';
+  $('bar-soft').style.width=(100-hardPct)+'%';
+  $('split-meta').textContent=`${hardPct}% Hardcopy · ${100-hardPct}% Soft copy`;
+
+  const recent=state.orders.slice(0,5);
+  $('recent-orders').innerHTML=recent.length?`
+    <table><thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>${recent.map(o=>`
+      <tr>
+        <td class="mono">${esc(o.id)}</td>
+        <td>${esc(o.customerName)}</td>
+        <td>${esc(o.productName)} × ${o.quantity}</td>
+        <td><strong>${inr(o.amount)}</strong></td>
+        <td><span class="pill ${esc(o.status)}">${esc(o.status)}</span></td>
+        <td style="color:var(--mute)">${esc(PausaStore.formatDate(o.createdAt))}</td>
+      </tr>`).join('')}</tbody></table>`
+    :'<p style="color:var(--mute);margin:0">No orders yet.</p>';
+}
+
+function renderOrders(){
+  const q=($('o-search').value||'').trim().toLowerCase();
+  const st=$('o-filter').value;
+  const list=state.orders.filter(o=>{
+    if(st && o.status!==st) return false;
+    if(!q) return true;
+    return [o.id,o.customerName,o.email,o.phone,o.productName].some(v=>String(v||'').toLowerCase().includes(q));
+  });
+  $('orders-table').innerHTML=list.length?`
+    <table>
+      <thead><tr><th>Order ID</th><th>Customer</th><th>Item</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${list.map(o=>`
+        <tr>
+          <td class="mono">${esc(o.id)}</td>
+          <td><strong>${esc(o.customerName)}</strong><br><small style="color:var(--mute)">${esc(o.phone)}</small></td>
+          <td>${esc(o.productName)} × ${o.quantity}</td>
+          <td><strong>${inr(o.amount)}</strong></td>
+          <td>${esc(o.paymentMethod)}</td>
+          <td>
+            <select class="status-sel" data-status-id="${esc(o.id)}">
+              ${STATUSES.map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td style="white-space:nowrap">
+            <button class="btn ghost btn-sm" type="button" data-view-id="${esc(o.id)}">View</button>
+            <button class="btn danger btn-sm" type="button" data-del-id="${esc(o.id)}">Delete</button>
+          </td>
+        </tr>`).join('')}</tbody>
+    </table>`
+    :'<p style="color:var(--mute);margin:0">No matching orders found.</p>';
+
+  document.querySelectorAll('[data-status-id]').forEach(sel=>{
+    sel.onchange=async()=>{
+      try{
+        await PausaStore.updateOrderStatus(sel.dataset.statusId,sel.value);
+        toast(`Order ${sel.dataset.statusId} marked as ${sel.value}`);
+        await refreshAdmin();
+      }catch(ex){toast(ex.message||'Update failed');}
+    };
+  });
+  document.querySelectorAll('[data-view-id]').forEach(b=>{
+    b.onclick=()=>{
+      const o=state.orders.find(x=>x.id===b.dataset.viewId);
+      if(!o)return;
+      $('od-title').textContent='Order '+o.id;
+      $('od-body').innerHTML=`
+        <div class="detail-row"><span>Status</span><span class="pill ${esc(o.status)}">${esc(o.status)}</span></div>
+        <div class="detail-row"><span>Date</span><span>${esc(PausaStore.formatDate(o.createdAt))}</span></div>
+        <div class="detail-row"><span>Customer</span><span>${esc(o.customerName)}</span></div>
+        <div class="detail-row"><span>Email</span><span>${esc(o.email)}</span></div>
+        <div class="detail-row"><span>Phone</span><span>${esc(o.phone)}</span></div>
+        <div class="detail-row"><span>Product</span><span>${esc(o.productName)} × ${o.quantity}</span></div>
+        <div class="detail-row"><span>Payment</span><span>${esc(o.paymentMethod)}</span></div>
+        <div class="detail-row"><span>Amount</span><strong style="color:var(--y)">${inr(o.amount)}</strong></div>
+        ${o.address?`<div class="detail-row"><span>Address</span><span style="text-align:right;max-width:260px">${esc(o.address)}<br>PIN: ${esc(o.pincode)}</span></div>`:''}
+      `;
+      $('od').showModal();
+    };
+  });
+  document.querySelectorAll('[data-del-id]').forEach(b=>{
+    b.onclick=async()=>{
+      if(!confirm(`Delete order ${b.dataset.delId}?`)) return;
+      try{
+        await PausaStore.deleteOrder(b.dataset.delId);
+        toast('Order deleted');
+        await refreshAdmin();
+      }catch(ex){toast(ex.message||'Delete failed');}
+    };
+  });
+}
+$('o-search').oninput=()=>state&&renderOrders();
+$('o-filter').onchange=()=>state&&renderOrders();
+$('od-close').onclick=()=>$('od').close();
+$('export-orders').onclick=()=>{
+  const rows=[['Order ID','Date','Customer','Email','Phone','Product','Qty','Amount','Payment','Status','Address','Pin Code']];
+  (state?.orders||[]).forEach(o=>{
+    rows.push([o.id,PausaStore.formatDate(o.createdAt),o.customerName,o.email,o.phone,o.productName,o.quantity,o.amount,o.paymentMethod,o.status,o.address,o.pincode]);
+  });
+  const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadFile('pausa-orders.csv',csv,'text/csv');
+  toast('Orders CSV exported');
+};
+
+function renderProductsEditor(){
+  $('products-editor').innerHTML=state.products.map((p,i)=>`
+    <div class="item-row" data-pi="${i}">
+      <div class="item-row-head">
+        <strong>${esc(p.name)}</strong>
+        <label class="toggle-row"><input type="checkbox" class="p-rec" ${p.recommended?'checked':''}> Recommended badge</label>
+      </div>
+      <div class="grid3">
+        <div class="field"><label>Name</label><input class="p-name" value="${esc(p.name)}"></div>
+        <div class="field"><label>Price (₹)</label><input class="p-price" type="number" min="0" value="${Number(p.price)||0}"></div>
+        <div class="field"><label>Stock count</label><input class="p-stock" type="number" min="0" value="${Number(p.stock)||0}"></div>
+      </div>
+      <div class="field"><label>Description</label><input class="p-desc" value="${esc(p.description)}"></div>
+      <div class="field" style="margin:0"><label>Features (one per line)</label><textarea class="p-feats" rows="3">${esc((p.features||[]).join('\n'))}</textarea></div>
+    </div>`).join('');
+}
+$('save-products').onclick=async()=>{
+  const updated=state.products.map((p,i)=>{
+    const row=document.querySelector(`#products-editor .item-row[data-pi="${i}"]`);
+    return {
+      ...p,
+      name:row.querySelector('.p-name').value.trim()||p.name,
+      price:Math.max(0,Number(row.querySelector('.p-price').value)||0),
+      stock:Math.max(0,Number(row.querySelector('.p-stock').value)||0),
+      description:row.querySelector('.p-desc').value.trim(),
+      recommended:row.querySelector('.p-rec').checked,
+      features:row.querySelector('.p-feats').value.split('\n').map(s=>s.trim()).filter(Boolean)
+    };
+  });
+  try{
+    await PausaStore.saveProducts(updated);
+    toast('Products & pricing saved!');
+    await refreshAdmin();
+  }catch(ex){toast(ex.message||'Save failed');}
+};
+
+function renderContentEditor(){
+  $('c-badge').value=state.hero.badge;
+  $('c-t1').value=state.hero.titleLine1;
+  $('c-t2').value=state.hero.titleLine2;
+  $('c-sub').value=state.hero.subtitle;
+  $('c-cta1').value=state.hero.ctaPrimary;
+  $('c-cta2').value=state.hero.ctaSecondary;
+
+  $('stats-editor').innerHTML=state.stats.map((st,i)=>`
+    <div class="item-row" style="margin:0" data-si="${i}">
+      <div class="field"><label>Value</label><input class="st-val" value="${esc(st.value)}"></div>
+      <div class="field"><label>Unit (optional)</label><input class="st-unit" value="${esc(st.unit)}"></div>
+      <div class="field" style="margin:0"><label>Label</label><input class="st-lbl" value="${esc(st.label)}"></div>
+    </div>`).join('');
+
+  $('s-brand').value=state.settings.brandName;
+  $('s-tag').value=state.settings.tagline;
+  $('s-email').value=state.settings.email;
+  $('s-phone').value=state.settings.phone;
+  $('s-ship').value=state.settings.shippingCost||0;
+  $('s-free').value=state.settings.freeShippingThreshold||0;
+  $('s-video').value=state.settings.heroVideo||'';
+  $('s-paynote').value=state.settings.paymentNote||'';
+}
+$('save-content').onclick=async()=>{
+  const hero={
+    badge:$('c-badge').value.trim(),
+    titleLine1:$('c-t1').value.trim(),
+    titleLine2:$('c-t2').value.trim(),
+    subtitle:$('c-sub').value.trim(),
+    ctaPrimary:$('c-cta1').value.trim()||'Order now',
+    ctaSecondary:$('c-cta2').value.trim()||"See what's inside"
+  };
+  const stats=Array.from(document.querySelectorAll('#stats-editor .item-row')).map(r=>({
+    value:r.querySelector('.st-val').value.trim(),
+    unit:r.querySelector('.st-unit').value.trim(),
+    label:r.querySelector('.st-lbl').value.trim()
+  }));
+  const settings={
+    brandName:$('s-brand').value.trim()||'Pausa',
+    tagline:$('s-tag').value.trim(),
+    email:$('s-email').value.trim(),
+    phone:$('s-phone').value.trim(),
+    shippingCost:Math.max(0,Number($('s-ship').value)||0),
+    freeShippingThreshold:Math.max(0,Number($('s-free').value)||0),
+    heroVideo:$('s-video').value.trim(),
+    paymentNote:$('s-paynote').value.trim()
+  };
+  try{
+    await PausaStore.saveContent(hero,stats,settings);
+    toast('Page content saved!');
+    await refreshAdmin();
+  }catch(ex){toast(ex.message||'Save failed');}
+};
+
+function renderSocialEditor(){
+  $('faqs-editor').innerHTML=state.faqs.map((f,i)=>`
+    <div class="item-row" data-fi="${i}">
+      <div class="item-row-head"><strong>FAQ #${i+1}</strong><button class="btn danger btn-sm" type="button" data-rm-faq="${i}">Remove</button></div>
+      <div class="field"><label>Question</label><input class="fq-q" value="${esc(f.q)}"></div>
+      <div class="field" style="margin:0"><label>Answer</label><textarea class="fq-a" rows="2">${esc(f.a)}</textarea></div>
+    </div>`).join('')||'<p style="color:var(--mute);margin:0">No FAQs added.</p>';
+
+  document.querySelectorAll('[data-rm-faq]').forEach(b=>b.onclick=()=>{
+    state.faqs.splice(Number(b.dataset.rmFaq),1);renderSocialEditor();
+  });
+
+  $('revs-editor').innerHTML=state.testimonials.map((r,i)=>`
+    <div class="item-row" data-ri="${i}">
+      <div class="item-row-head"><strong>Review #${i+1}</strong><button class="btn danger btn-sm" type="button" data-rm-rev="${i}">Remove</button></div>
+      <div class="grid2">
+        <div class="field"><label>Customer name</label><input class="rv-n" value="${esc(r.name)}"></div>
+        <div class="field"><label>City / Version</label><input class="rv-r" value="${esc(r.role||'')}"></div>
+      </div>
+      <div class="field" style="margin:0"><label>Quote</label><textarea class="rv-t" rows="2">${esc(r.text)}</textarea></div>
+    </div>`).join('')||'<p style="color:var(--mute);margin:0">No testimonials added.</p>';
+
+  document.querySelectorAll('[data-rm-rev]').forEach(b=>b.onclick=()=>{
+    state.testimonials.splice(Number(b.dataset.rmRev),1);renderSocialEditor();
+  });
+}
+$('add-faq').onclick=()=>{state.faqs.push({id:'faq-'+Date.now(),q:'New question',a:'Answer goes here.'});renderSocialEditor();};
+$('save-faqs').onclick=async()=>{
+  const faqs=Array.from(document.querySelectorAll('#faqs-editor .item-row')).map((r,i)=>({
+    id:state.faqs[i]?.id||('faq-'+Date.now()+'-'+i),
+    q:r.querySelector('.fq-q').value.trim(),
+    a:r.querySelector('.fq-a').value.trim()
+  })).filter(f=>f.q);
+  try{await PausaStore.saveFaqs(faqs);toast('FAQs saved!');await refreshAdmin();}
+  catch(ex){toast(ex.message||'Save failed');}
+};
+$('add-rev').onclick=()=>{state.testimonials.push({id:'rev-'+Date.now(),name:'Customer Name',role:'City · Hardcopy',text:'Share what they loved about Pausa.'});renderSocialEditor();};
+$('save-revs').onclick=async()=>{
+  const revs=Array.from(document.querySelectorAll('#revs-editor .item-row')).map((r,i)=>({
+    id:state.testimonials[i]?.id||('rev-'+Date.now()+'-'+i),
+    name:r.querySelector('.rv-n').value.trim(),
+    role:r.querySelector('.rv-r').value.trim(),
+    text:r.querySelector('.rv-t').value.trim()
+  })).filter(x=>x.name&&x.text);
+  try{await PausaStore.saveTestimonials(revs);toast('Testimonials saved!');await refreshAdmin();}
+  catch(ex){toast(ex.message||'Save failed');}
+};
+
+function renderSubscribers(){
+  $('subs-table').innerHTML=state.subscribers.length?`
+    <table><thead><tr><th>Email</th><th>Joined</th><th>Action</th></tr></thead>
+    <tbody>${state.subscribers.map(s=>`
+      <tr><td>${esc(s.email)}</td><td style="color:var(--mute)">${esc(PausaStore.formatDate(s.createdAt))}</td>
+      <td><button class="btn danger btn-sm" type="button" data-rm-sub="${esc(s.id)}">Remove</button></td></tr>`).join('')}</tbody></table>`
+    :'<p style="color:var(--mute);margin:0">No subscribers yet.</p>';
+  document.querySelectorAll('[data-rm-sub]').forEach(b=>b.onclick=async()=>{
+    try{await PausaStore.deleteSubscriber(b.dataset.rmSub);toast('Subscriber removed');await refreshAdmin();}
+    catch(ex){toast(ex.message||'Remove failed');}
+  });
+}
+$('export-subs').onclick=()=>{
+  const csv=['Email,Joined',...(state?.subscribers||[]).map(s=>`"${s.email}","${PausaStore.formatDate(s.createdAt)}"`)].join('\n');
+  downloadFile('pausa-subscribers.csv',csv,'text/csv');
+  toast('Subscribers CSV exported');
+};
+
+$('save-pass').onclick=async()=>{
+  const np=$('new-pass').value;
+  if(np.length<6){toast('Password must be at least 6 characters');return;}
+  try{await PausaStore.updatePassword(np);$('new-pass').value='';toast('Password updated!');}
+  catch(ex){toast(ex.message||'Update failed');}
+};
+$('export-json').onclick=()=>{
+  downloadFile('pausa-backup.json',JSON.stringify(state,null,2),'application/json');
+  toast('Backup downloaded');
+};
+
+function renderAll(){
+  renderOverview();
+  renderOrders();
+  renderProductsEditor();
+  renderContentEditor();
+  renderSocialEditor();
+  renderSubscribers();
+}
+
+initAuth();
+</script>
+</body>
+</html>
