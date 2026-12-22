@@ -105,8 +105,11 @@
     return mapOrder(row);
   }
 
-  async function trackOrders(query) {
-    const { data, error } = await sb.rpc('track_orders', { p_query: String(query || '').trim() });
+  async function trackOrders(orderId, contact) {
+    const { data, error } = await sb.rpc('track_orders', {
+      p_order_id: String(orderId || '').trim(),
+      p_contact: String(contact || '').trim()
+    });
     if (error) throw error;
     return (data || []).map(mapOrder);
   }

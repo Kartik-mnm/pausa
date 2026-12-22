@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pausa — A guided journal for ten quiet minutes a day</title>
 <meta name="description" content="Pausa gives you a prompt, a page and a pause. Choose the instant PDF soft copy or the printed hardcopy shipped across India.">
+<meta property="og:title" content="Pausa — A guided journal for ten quiet minutes a day">
+<meta property="og:description" content="90 daily prompts. Ten quiet minutes a day. Available as an instant PDF soft copy (₹499) or printed hardcopy shipped across India (₹1,499).">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pausa — Guided Journal">
+<meta name="twitter:description" content="A prompt, a page and a pause. Soft copy ₹499 · Hardcopy ₹1,499.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111;--ink:#f5f5f5;--mute:#b3b3b3;--card:#1c1c1c;--line:#303030;--y:#fce94a;--red:#e8262b;--green:#34d399;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -406,14 +412,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
     </button>
   </div>
   <form id="track-form" novalidate>
-    <label class="lbl" for="tq">Order ID, email, or phone number</label>
-    <input id="tq" placeholder="e.g. PSA-1001 or your@email.com">
+    <label class="lbl" for="tq-id">Order ID</label>
+    <input id="tq-id" placeholder="e.g. PSA-1001" style="margin-bottom:10px">
+    <label class="lbl" for="tq-contact">Email or 10-digit phone used on the order</label>
+    <input id="tq-contact" placeholder="e.g. your@email.com or 9876543210">
     <button class="btn" type="submit" style="width:100%;margin-top:8px">Check status</button>
   </form>
   <div id="track-results"></div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="store.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -598,6 +606,7 @@ $('f').addEventListener('submit',async e=>{
     $('c-item').textContent=`${order.productName} × ${order.quantity}`;
     $('c-pay').textContent=order.paymentMethod;
     $('c-amt').textContent=inr(order.amount);
+    window._lastOrderContact=$('e').value.trim();
     $('f').hidden=true;
     $('d-title').textContent='Thank you';
     $('confirm-view').hidden=false;
@@ -620,25 +629,27 @@ $('c-done').onclick=()=>d.close();
 $('c-track').onclick=()=>{
   const id=$('c-id').textContent;
   d.close();
-  openTrack(id);
+  openTrack(id,window._lastOrderContact||'');
 };
 
 // Track order
-function openTrack(prefill){
-  $('tq').value=prefill||'';
+function openTrack(prefillId,prefillContact){
+  $('tq-id').value=prefillId||'';
+  $('tq-contact').value=prefillContact||'';
   $('track-results').innerHTML='';
   td.showModal();
-  if(prefill) runTrack();
+  if(prefillId&&prefillContact) runTrack();
 }
 async function runTrack(){
-  const q=$('tq').value.trim();
+  const id=$('tq-id').value.trim();
+  const contact=$('tq-contact').value.trim();
   const res=$('track-results');
-  if(!q){res.innerHTML='<p class="err" style="margin-top:8px">Enter an Order ID, email, or 10-digit phone number.</p>';return;}
+  if(!id||!contact){res.innerHTML='<p class="err" style="margin-top:8px">Enter both your Order ID and the email or phone number used on the order.</p>';return;}
   res.innerHTML='<p style="color:var(--mute);font-size:13px;margin-top:10px">Searching…</p>';
   try{
-    const hits=await PausaStore.trackOrders(q);
+    const hits=await PausaStore.trackOrders(id,contact);
     if(!hits.length){
-      res.innerHTML='<div class="track-card"><p style="margin:0">No orders found for <strong>'+esc(q)+'</strong>.</p></div>';
+      res.innerHTML='<div class="track-card"><p style="margin:0">No matching order found for <strong>'+esc(id)+'</strong>. Please double-check your Order ID and email/phone.</p></div>';
       return;
     }
     res.innerHTML=hits.map(o=>`
