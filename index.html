@@ -869,6 +869,8 @@ $('timer-toggle').onclick=()=>{
 };
 $('timer-reset').onclick=()=>{clearInterval(timerId);timerId=null;secondsLeft=600;drawTimer();};
 
+// Show fallback content instantly, then replace it with live Supabase data.
+renderPage();
 refreshPage();
 </script>
 </body>
