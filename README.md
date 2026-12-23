@@ -15,7 +15,7 @@ across India (₹1,499).
   marked `noindex` and is not linked from the public pages.
 - `store.js` — Supabase data layer (public publishable key only; row-level
   security and the `place_order` / `track_orders` RPCs protect the data).
-- `supabase-hardening.sql` — database hardening / RPC definitions.
+- `supabase-hardening.sql`, then `supabase-hardening-v2.sql` — database hardening / RPC definitions.
 - `hero-bg.mp4`, `og-cover.svg` — hero video and social share image.
 
 ## Run locally

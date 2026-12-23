@@ -94,13 +94,27 @@
     };
   }
 
+  function normalizePhone(value) {
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    return digits;
+  }
+
+  function normalizeContact(value) {
+    const raw = String(value || '').trim();
+    if (raw.includes('@')) return raw.toLowerCase();
+    const phone = normalizePhone(raw);
+    return phone.length === 10 ? phone : raw;
+  }
+
   async function placeOrder(input) {
     const { data, error } = await sb.rpc('place_order', {
       p_product_id: input.productId,
       p_quantity: Number(input.quantity) || 1,
       p_customer_name: input.customerName,
       p_email: input.email,
-      p_phone: input.phone,
+      p_phone: normalizePhone(input.phone),
       p_address: input.address || '',
       p_pincode: input.pincode || '',
       p_payment_method: input.paymentMethod || 'UPI'
@@ -113,7 +127,7 @@
   async function trackOrders(orderId, contact) {
     const { data, error } = await sb.rpc('track_orders', {
       p_order_id: String(orderId || '').trim(),
-      p_contact: String(contact || '').trim()
+      p_contact: normalizeContact(contact)
     });
     if (error) throw error;
     return (data || []).map(mapOrder);
@@ -144,6 +158,11 @@
     return data;
   }
 
+  function onAuthChange(callback) {
+    const { data } = sb.auth.onAuthStateChange((event) => callback(event));
+    return data && data.subscription;
+  }
+
   async function signOut() {
     await sb.auth.signOut();
   }
@@ -157,6 +176,9 @@
   }
 
   async function updatePassword(newPassword) {
+    if (!newPassword || newPassword.length < 12) {
+      throw new Error('Password must be at least 12 characters.');
+    }
     const { error } = await sb.auth.updateUser({ password: newPassword });
     if (error) throw error;
   }
@@ -295,6 +317,9 @@
     loadPublic,
     placeOrder,
     trackOrders,
+    normalizePhone,
+    normalizeContact,
+    onAuthChange,
     addSubscriber,
     getSession,
     signIn,

@@ -309,7 +309,7 @@ dialog::backdrop{background:#000a}
       <div class="card">
         <div class="card-head"><h2>Admin Account Password</h2></div>
         <div class="grid2" style="align-items:end">
-          <div class="field" style="margin:0"><label>New password</label><input id="new-pass" type="password" placeholder="Minimum 6 characters"></div>
+          <div class="field" style="margin:0"><label>New password</label><input id="new-pass" type="password" placeholder="Minimum 12 characters" autocomplete="new-password" minlength="12"></div>
           <button class="btn yellow" type="button" id="save-pass">Update password</button>
         </div>
       </div>
@@ -353,6 +353,11 @@ function toast(msg){
   toast._t=setTimeout(()=>t.classList.remove('show'),2400);
 }
 
+function csvCell(v){
+  let s=String(v??'');
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s; // neutralise spreadsheet formula injection
+  return '"'+s.replace(/"/g,'""')+'"';
+}
 function downloadFile(name,content,type){
   const blob=new Blob([content],{type});
   const a=document.createElement('a');
@@ -430,18 +435,19 @@ async function refreshAdmin(){
 }
 
 function renderOverview(){
-  const activeOrders=state.orders.filter(o=>o.status!=='Cancelled');
-  const rev=activeOrders.reduce((s,o)=>s+(Number(o.amount)||0),0);
-  const hardRev=activeOrders.filter(o=>o.productId==='hard').reduce((s,o)=>s+(Number(o.amount)||0),0);
+  const PAID_STATUSES=['Paid','Shipped','Delivered'];
+  const paidOrders=state.orders.filter(o=>PAID_STATUSES.includes(o.status));
+  const rev=paidOrders.reduce((s,o)=>s+(Number(o.amount)||0),0);
+  const hardRev=paidOrders.filter(o=>o.productId==='hard').reduce((s,o)=>s+(Number(o.amount)||0),0);
   const pending=state.orders.filter(o=>o.status==='Pending'||o.status==='Paid').length;
 
   $('nav-order-count').textContent=state.orders.length;
   $('side-logo').textContent=state.settings.brandName;
 
   $('kpi-grid').innerHTML=`
-    <div class="kpi accent"><div class="label">Total Revenue</div><div class="val">${inr(rev)}</div><div class="sub">${activeOrders.length} active orders</div></div>
+    <div class="kpi accent"><div class="label">Total Revenue</div><div class="val">${inr(rev)}</div><div class="sub">${paidOrders.length} paid orders</div></div>
     <div class="kpi"><div class="label">Total Orders</div><div class="val">${state.orders.length}</div><div class="sub">${pending} awaiting fulfillment</div></div>
-    <div class="kpi"><div class="label">Hardcopy Revenue</div><div class="val">${inr(hardRev)}</div><div class="sub">${activeOrders.filter(o=>o.productId==='hard').length} orders</div></div>
+    <div class="kpi"><div class="label">Hardcopy Revenue</div><div class="val">${inr(hardRev)}</div><div class="sub">${paidOrders.filter(o=>o.productId==='hard').length} paid orders</div></div>
     <div class="kpi"><div class="label">Subscribers</div><div class="val">${state.subscribers.length}</div><div class="sub">Free sample signups</div></div>
   `;
 
@@ -543,7 +549,7 @@ $('export-orders').onclick=()=>{
   (state?.orders||[]).forEach(o=>{
     rows.push([o.id,PausaStore.formatDate(o.createdAt),o.customerName,o.email,o.phone,o.productName,o.quantity,o.amount,o.paymentMethod,o.status,o.address,o.pincode]);
   });
-  const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');
   downloadFile('pausa-orders.csv',csv,'text/csv');
   toast('Orders CSV exported');
 };
@@ -700,14 +706,14 @@ function renderSubscribers(){
   });
 }
 $('export-subs').onclick=()=>{
-  const csv=['Email,Joined',...(state?.subscribers||[]).map(s=>`"${s.email}","${PausaStore.formatDate(s.createdAt)}"`)].join('\n');
+  const csv=[['Email','Joined'].map(csvCell).join(','),...(state?.subscribers||[]).map(s=>[s.email,PausaStore.formatDate(s.createdAt)].map(csvCell).join(','))].join('\n');
   downloadFile('pausa-subscribers.csv',csv,'text/csv');
   toast('Subscribers CSV exported');
 };
 
 $('save-pass').onclick=async()=>{
   const np=$('new-pass').value;
-  if(np.length<6){toast('Password must be at least 6 characters');return;}
+  if(np.length<12){toast('Password must be at least 12 characters');return;}
   try{await PausaStore.updatePassword(np);$('new-pass').value='';toast('Password updated!');}
   catch(ex){toast(ex.message||'Update failed');}
 };
@@ -725,6 +731,15 @@ function renderAll(){
   renderSubscribers();
 }
 
+if(PausaStore.onAuthChange){
+  PausaStore.onAuthChange(event=>{
+    if(event==='SIGNED_OUT'){
+      state=null;
+      $('app').hidden=true;
+      $('login-screen').hidden=false;
+    }
+  });
+}
 initAuth();
 </script>
 </body>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update these URLs when the custom domain is connected. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pausa-brown.vercel.app/</loc></url>
+  <url><loc>https://pausa-brown.vercel.app/policies.html</loc></url>
+</urlset>
