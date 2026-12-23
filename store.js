@@ -11,10 +11,10 @@
         brandName: r.brand_name || 'Pausa',
         tagline: r.tagline || 'A guided journal for ten quiet minutes a day.',
         email: r.email || 'hello@pausajournal.in',
-        phone: r.phone || '+91 98765 43210',
+        phone: r.phone || '',
         heroVideo: r.hero_video || 'hero-bg.mp4',
         heroPoster: r.hero_poster || '',
-        paymentNote: r.payment_note || 'Secure online payment via UPI, Card, or NetBanking (Razorpay-ready).',
+        paymentNote: r.payment_note || 'After you place an order, we will contact you to confirm payment and delivery.',
         shippingCost: Number(r.shipping_cost) || 0,
         freeShippingThreshold: Number(r.free_shipping_threshold) || 0
       },
@@ -67,16 +67,21 @@
   }
 
   async function loadPublic() {
-    const [settingsRes, productsRes, faqsRes, revsRes] = await Promise.all([
+    // One failing table should not blank the whole landing page.
+    const settled = await Promise.allSettled([
       sb.from('site_settings').select('*').eq('id', 1).maybeSingle(),
       sb.from('products').select('*').order('sort_order', { ascending: true }),
       sb.from('faqs').select('*').order('sort_order', { ascending: true }),
       sb.from('testimonials').select('*').order('sort_order', { ascending: true })
     ]);
-    if (settingsRes.error) throw settingsRes.error;
-    if (productsRes.error) throw productsRes.error;
-    if (faqsRes.error) throw faqsRes.error;
-    if (revsRes.error) throw revsRes.error;
+    const pick = (result) => {
+      if (result.status !== 'fulfilled' || result.value.error) return { data: null };
+      return result.value;
+    };
+    const [settingsRes, productsRes, faqsRes, revsRes] = settled.map(pick);
+    if (settled.every((r) => r.status !== 'fulfilled' || r.value.error)) {
+      throw new Error('Could not load live store data');
+    }
 
     const mapped = mapSettings(settingsRes.data);
     return {

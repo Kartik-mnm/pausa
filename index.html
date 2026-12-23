@@ -11,6 +11,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pausa — Guided Journal">
 <meta name="twitter:description" content="A prompt, a page and a pause. Soft copy ₹499 · Hardcopy ₹1,499.">
+<meta name="theme-color" content="#111111">
+<meta property="og:image" content="og-cover.svg">
+<meta name="twitter:image" content="og-cover.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%23e8262b'/%3E%3Ctext x='30' y='46' font-family='Georgia' font-style='italic' font-size='34' fill='%23fce94a'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Pausa Guided Journal","description":"A guided journal with 90 daily prompts for ten quiet minutes a day.","offers":[{"@type":"Offer","name":"Soft copy","priceCurrency":"INR","price":"499","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Hardcopy","priceCurrency":"INR","price":"1499","availability":"https://schema.org/InStock"}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111;--ink:#f5f5f5;--mute:#b3b3b3;--card:#1c1c1c;--line:#303030;--y:#fce94a;--red:#e8262b;--green:#34d399;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -152,15 +159,45 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
 .status-badge.Delivered{background:#34d39922;color:#6ee7b7;border-color:#34d39955}
 .status-badge.Cancelled{background:#ef444422;color:#fca5a5;border-color:#ef444455}
 @media(max-width:480px){dialog{padding:20px 16px}.row2{grid-template-columns:1fr}}
+
+/* Polish: accessibility, motion and interactive prompt */
+::selection{background:var(--y);color:#111}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:60;background:var(--y);color:#111;font-weight:700;padding:10px 16px;border-radius:8px;transition:top .15s}
+.skip-link:focus{top:14px}
+.card{transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#454545}
+.best:hover{border-color:transparent}
+.prompt-lab{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch;margin-top:26px}
+@media(max-width:780px){.prompt-lab{grid-template-columns:1fr}}
+.prompt-card{background:linear-gradient(150deg,#fce94a,#f7d94c);color:#111;border-radius:16px;padding:28px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 24px 50px #0005}
+.prompt-card .tag{color:#111}
+.prompt-text{font:italic 500 clamp(26px,4vw,38px)/1.18 Fraunces,Georgia,serif;margin:auto 0}
+.prompt-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.prompt-card .btn{background:#111;border-color:#111;color:#fff}
+.prompt-card .btn.ghost{background:transparent;color:#111;border-color:#1117}
+.write-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.write-card textarea{min-height:170px;resize:vertical;line-height:1.7;background:linear-gradient(#171717,#171717),repeating-linear-gradient(transparent,transparent 31px,#ffffff10 32px)}
+.write-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:12px;margin:8px 0 14px}
+.timer{font:500 30px Fraunces,Georgia,serif;color:var(--y);line-height:1}
+.timer-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.privacy-note{font-size:12px;color:var(--mute);margin:12px 0 0}
+.form-error{display:none;background:#e8262b1f;border:1px solid #e8262b66;color:#ffb4b4;border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
+.form-error.show{display:block}
+.load-note{display:none;border:1px dashed #fce94a66;color:#f5e58a;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:13px}
+.load-note.show{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <a class="logo" href="#top" id="nav-logo">Pausa</a>
   <div class="links">
     <a href="#inside">Features</a>
     <a href="#how">How it works</a>
+    <a href="#try">Try a prompt</a>
     <a href="#plans">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="#reviews">Reviews</a>
@@ -177,13 +214,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
 <div class="mobile-menu" id="mobile-menu">
   <a href="#inside">Features</a>
   <a href="#how">How it works</a>
+  <a href="#try">Try a prompt</a>
   <a href="#plans">Pricing</a>
   <a href="#faq">FAQ</a>
   <a href="#reviews">Reviews</a>
   <button class="m-link" type="button" id="m-track">Track order</button>
-  <a href="admin.html">Control panel →</a>
 </div>
 
+<main id="main">
 <section class="hero c" id="top">
   <div class="hbg" id="hbg" aria-hidden="true"></div>
   <p class="pill"><span style="color:var(--red)">●</span> <span id="hero-badge">Soft copy and hardcopy now available</span></p>
@@ -196,7 +234,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
   <div class="trust">
     <span><b>▢</b> Soft copy or hardcopy</span>
     <span><b>▸</b> Shipped across India</span>
-    <span><b>◉</b> Secure online payment</span>
+    <span><b>◉</b> Easy order tracking</span>
   </div>
   <a class="cue" href="#stats" aria-label="Scroll down">⌄</a>
 </section>
@@ -233,6 +271,41 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
   </div>
 </section>
 
+
+<section id="try">
+  <p class="tag">Try it now</p>
+  <h2>Your first pause, <em>right here.</em></h2>
+  <p style="max-width:620px">No sign-up needed. Pick a prompt, set the timer if you like, and write for a few quiet minutes. Your words stay in this browser.</p>
+  <div class="prompt-lab">
+    <div class="prompt-card">
+      <p class="tag">Today’s prompt</p>
+      <p class="prompt-text" id="prompt-text">What is one small thing that went right today?</p>
+      <div class="prompt-actions">
+        <button class="btn" type="button" id="prompt-next">Another prompt</button>
+        <a class="btn ghost" href="#plans">Get the journal</a>
+      </div>
+    </div>
+    <div class="write-card">
+      <div class="timer-wrap">
+        <div>
+          <div class="timer" id="timer" aria-live="polite">10:00</div>
+          <div style="font-size:12px;color:var(--mute)">ten quiet minutes</div>
+        </div>
+        <button class="btn ghost btn-sm" type="button" id="timer-toggle">Start timer</button>
+        <button class="btn ghost btn-sm" type="button" id="timer-reset">Reset</button>
+      </div>
+      <label class="lbl" for="write-box" style="margin-top:18px">Write freely — nobody is grading this</label>
+      <textarea id="write-box" placeholder="Start with one honest line…"></textarea>
+      <div class="write-meta"><span id="word-count">0 words</span><span id="save-state">Autosaves on this device</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-sm" type="button" id="download-entry">Download my entry</button>
+        <button class="btn ghost btn-sm" type="button" id="clear-entry">Clear</button>
+      </div>
+      <p class="privacy-note">Private by design: this mini-journal is stored only in your browser, never sent to Pausa.</p>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="split">
     <div>
@@ -252,6 +325,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
   <div id="plans" style="padding-top:56px">
     <p class="tag">Pricing</p>
     <h2>Pick the version <em>that suits you.</em></h2>
+    <p class="load-note" id="load-note" role="status"></p>
     <div class="plans" id="plans-grid"></div>
   </div>
 </section>
@@ -270,7 +344,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
   <div class="news-box">
     <div>
       <h3 style="margin-bottom:6px">Get a free 7-day sample PDF</h3>
-      <p style="margin:0;font-size:14px">Try Pausa before you buy. Drop your email and we'll save your spot for the sample pack.</p>
+      <p style="margin:0;font-size:14px">Try Pausa before you buy. Drop your email and we'll send you the sample pack.</p>
     </div>
     <div>
       <form id="news-form" class="news-form" novalidate>
@@ -287,6 +361,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
   <p>Start with ten quiet minutes today.</p>
   <div class="cta-row" id="bottom-ctas"></div>
 </section>
+
+</main>
 
 <footer>
   <div class="fcols">
@@ -305,7 +381,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
       <a href="#faq">FAQ</a>
       <button class="f-link" type="button" id="foot-track">Track order</button>
       <a id="foot-email" href="mailto:hello@pausajournal.in">hello@pausajournal.in</a>
-      <a id="foot-phone" href="tel:+919876543210">+91 98765 43210</a>
+      <a id="foot-phone" href="#" hidden></a>
     </div>
     <div>
       <b>Policies</b>
@@ -313,10 +389,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
       <a href="policies.html#refund">Refund Policy</a>
       <a href="policies.html#shipping">Shipping Policy</a>
       <a href="policies.html#terms">Terms &amp; Conditions</a>
-      <a href="admin.html" style="margin-top:10px;opacity:.75">Control panel →</a>
     </div>
   </div>
-  <p style="border-top:1px solid var(--line);padding-top:18px;margin:0">© <span id="yr"></span> <span id="foot-copy-brand">Pausa</span>. Powered by Supabase (Razorpay payment gateway ready to connect).</p>
+  <p style="border-top:1px solid var(--line);padding-top:18px;margin:0">© <span id="yr"></span> <span id="foot-copy-brand">Pausa</span>. A prompt, a page and a pause — made in India.</p>
 </footer>
 
 <div id="bar">
@@ -357,19 +432,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
       </div>
     </div>
 
-    <input id="n" aria-label="Full name" placeholder="Full name">
+    <input id="n" aria-label="Full name" placeholder="Full name" autocomplete="name">
     <div class="err" data-e="n"></div>
 
-    <input id="e" type="email" aria-label="Email" placeholder="Email">
+    <input id="e" type="email" aria-label="Email" placeholder="Email" autocomplete="email">
     <div class="err" data-e="e"></div>
 
-    <input id="p" type="tel" aria-label="Phone" placeholder="10-digit phone number" maxlength="10">
+    <input id="p" type="tel" aria-label="Phone" placeholder="10-digit phone number" maxlength="13" autocomplete="tel">
     <div class="err" data-e="p"></div>
 
     <div id="ad">
-      <textarea id="a" rows="2" aria-label="Delivery address" placeholder="Delivery address (house, street, city)"></textarea>
+      <textarea id="a" rows="2" autocomplete="street-address" aria-label="Delivery address" placeholder="Delivery address (house, street, city)"></textarea>
       <div class="err" data-e="a"></div>
-      <input id="z" aria-label="Pin code" placeholder="6-digit pin code" maxlength="6">
+      <input id="z" aria-label="Pin code" placeholder="6-digit pin code" maxlength="6" inputmode="numeric" autocomplete="postal-code">
       <div class="err" data-e="z"></div>
     </div>
 
@@ -379,14 +454,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
       <div class="summary-row total"><span>Total</span><span id="sum-tot">₹0</span></div>
     </div>
 
+    <div class="form-error" id="form-error" role="alert"></div>
     <button class="btn" id="go" type="submit">Place order</button>
     <p class="pay-note" id="pay-note"></p>
   </form>
 
   <div id="confirm-view" class="confirm-box" hidden>
     <div class="confirm-icon">✓</div>
-    <h3>Order confirmed!</h3>
-    <p style="font-size:14px">Thank you, <strong id="c-name" style="color:var(--ink)"></strong>. Your demo order has been saved and is now visible in the Control Panel.</p>
+    <h3>Order received!</h3>
+    <p style="font-size:14px">Thank you, <strong id="c-name" style="color:var(--ink)"></strong>. We have saved your order. We will contact you to confirm payment and delivery details.</p>
     <div class="order-id-pill">
       <span id="c-id">PSA-1003</span>
       <button type="button" id="copy-id" class="btn ghost btn-sm" style="padding:2px 8px;min-height:26px;font-size:11px">Copy</button>
@@ -427,16 +503,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y)}
 const $=id=>document.getElementById(id);
 const esc=PausaStore.escapeHtml;
 const inr=PausaStore.formatINR;
-let data={settings:{brandName:'Pausa',tagline:'A guided journal for ten quiet minutes a day.',email:'hello@pausajournal.in',phone:'+91 98765 43210',heroVideo:'hero-bg.mp4',heroPoster:'',paymentNote:'Secure online payment via UPI, Card, or NetBanking.',shippingCost:0,freeShippingThreshold:0},hero:{badge:'Soft copy and hardcopy now available',titleLine1:'Ten quiet minutes,',titleLine2:'every day.',subtitle:'Pausa gives you a prompt, a page and a pause.',ctaPrimary:'Order now',ctaSecondary:"See what's inside"},stats:[],products:[],faqs:[],testimonials:[]};
+const FALLBACK={settings:{brandName:'Pausa',tagline:'A guided journal for ten quiet minutes a day.',email:'hello@pausajournal.in',phone:'',heroVideo:'hero-bg.mp4',heroPoster:'',paymentNote:'After you place an order, we will contact you to confirm payment and delivery.',shippingCost:0,freeShippingThreshold:0},hero:{badge:'Soft copy and hardcopy now available',titleLine1:'Ten quiet minutes,',titleLine2:'every day.',subtitle:'Pausa gives you a prompt, a page and a pause. No blank-page pressure, just a simple daily habit that helps you think clearly.',ctaPrimary:'Order now',ctaSecondary:"See what's inside"},stats:[{value:'90',unit:'',label:'Daily prompts'},{value:'10',unit:'min',label:'A day is enough'},{value:'2',unit:'',label:'Versions: soft copy or hardcopy'}],products:[{id:'soft',name:'Soft copy',price:499,description:'For readers who want to begin right away.',features:['Instant PDF download','Print it or fill it on a tablet','Delivered by email'],recommended:false,needsShipping:false,stock:999},{id:'hard',name:'Hardcopy',price:1499,description:'For readers who love writing on paper.',features:['Premium printed journal','Shipped across India','Soft copy included'],recommended:true,needsShipping:true,stock:48}],faqs:[{q:'How do I get the soft copy?',a:'A download link is emailed to you after payment confirmation so you can start journaling the same day.'},{q:'How long does shipping take?',a:'Hardcopy orders ship within 1–2 business days across India and usually arrive in 4–7 working days depending on your pin code.'},{q:'Which payment methods work?',a:'UPI, credit/debit cards, and net banking. After you place an order, we will contact you to confirm payment.'},{q:'Can I get a refund?',a:'Hardcopy orders can be replaced or refunded within 7 days if damaged in transit. Digital soft copies are non-refundable once downloaded.'}],testimonials:[]};
+let data=JSON.parse(JSON.stringify(FALLBACK));
 let qty=1;
 
 async function refreshPage(){
   try{
-    data=await PausaStore.loadPublic();
-    renderPage();
+    const live=await PausaStore.loadPublic();
+    // Keep the page useful even if one table comes back empty.
+    data={
+      settings:{...FALLBACK.settings,...live.settings},
+      hero:{...FALLBACK.hero,...live.hero},
+      stats:live.stats?.length?live.stats:FALLBACK.stats,
+      products:live.products?.length?live.products:FALLBACK.products,
+      faqs:live.faqs?.length?live.faqs:FALLBACK.faqs,
+      testimonials:live.testimonials||[]
+    };
+    $('load-note').classList.remove('show');
   }catch(e){
-    console.error('Failed to load Pausa data:',e);
+    console.error('Failed to load live Pausa data, showing fallback content:',e);
+    data=JSON.parse(JSON.stringify(FALLBACK));
+    const note=$('load-note');
+    note.textContent='Live prices could not be refreshed just now, so we are showing the standard prices. Please confirm your order details with us before paying.';
+    note.classList.add('show');
   }
+  renderPage();
 }
 
 function renderPage(){
@@ -448,8 +539,12 @@ function renderPage(){
   $('foot-tagline').textContent=s.tagline;
   $('foot-email').textContent=s.email;
   $('foot-email').href='mailto:'+s.email;
-  $('foot-phone').textContent=s.phone;
-  $('foot-phone').href='tel:'+s.phone.replace(/[^+\d]/g,'');
+  const isPlaceholderPhone=!s.phone || s.phone.replace(/\D/g,'').endsWith('9876543210');
+  $('foot-phone').hidden=isPlaceholderPhone;
+  if(!isPlaceholderPhone){
+    $('foot-phone').textContent=s.phone;
+    $('foot-phone').href='tel:'+s.phone.replace(/[^+\d]/g,'');
+  }
   $('yr').textContent=new Date().getFullYear();
 
   $('hero-badge').textContent=h.badge;
@@ -458,7 +553,7 @@ function renderPage(){
   $('hero-sub').textContent=h.subtitle;
   $('hero-cta1').textContent=h.ctaPrimary;
   $('hero-cta2').textContent=h.ctaSecondary;
-  $('pay-note').textContent=s.paymentNote;
+  $('pay-note').textContent=/razorpay|secure online payment/i.test(s.paymentNote||'') ? 'After you place an order, we will contact you to confirm payment and delivery.' : s.paymentNote;
 
   // Hero video
   const hb=$('hbg');
@@ -505,9 +600,10 @@ function renderPage(){
   document.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>openOrder(b.dataset.pid));
 
   // FAQs
-  $('faq-list').innerHTML=data.faqs.map(f=>
-    `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
-  ).join('');
+  $('faq-list').innerHTML=data.faqs.map(f=>{
+    const answer=String(f.a||'').replace(/\s*This build saves orders[^.]*\./i,' After you place an order, we will contact you to confirm payment.');
+    return `<details><summary>${esc(f.q)}</summary><p>${esc(answer)}</p></details>`;
+  }).join('');
 
   // Testimonials
   $('rev').innerHTML=data.testimonials.length?data.testimonials.map(r=>{
@@ -542,7 +638,7 @@ function openOrder(pid){
   $('confirm-view').hidden=true;
   $('d-title').textContent='Order your journal';
   $('go').disabled=false;
-  document.querySelectorAll('.err').forEach(el=>el.textContent='');
+  document.querySelectorAll('.err').forEach(el=>el.textContent='');$('form-error').classList.remove('show');
   syncOrderForm();
   $('d').showModal();
 }
@@ -563,7 +659,7 @@ bindBackdropClose(d);
 bindBackdropClose(td);
 $('v').onchange=syncOrderForm;
 $('q-minus').onclick=()=>{if(qty>1){qty--;syncOrderForm()}};
-$('q-plus').onclick=()=>{if(qty<20){qty++;syncOrderForm()}};
+$('q-plus').onclick=()=>{const p=getSelectedProduct();const max=p?.needsShipping?Math.min(20,Math.max(1,p.stock||1)):20;if(qty<max){qty++;syncOrderForm()}};
 $('bar-btn').onclick=()=>openOrder(data.products[0]?.id);
 
 function err(k,m){const el=document.querySelector(`[data-e="${k}"]`);if(el)el.textContent=m;return !m}
@@ -575,7 +671,8 @@ $('f').addEventListener('submit',async e=>{
   let ok=true;
   ok&=err('n',$('n').value.trim()?'':'Please enter your full name');
   ok&=err('e',/^\S+@\S+\.\S+$/.test($('e').value)?'':'Enter a valid email address');
-  ok&=err('p',/^\d{10}$/.test($('p').value.replace(/\D/g,''))?'':'Enter a 10-digit phone number');
+  const phoneDigits=$('p').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+  ok&=err('p',/^[6-9]\d{9}$/.test(phoneDigits)?'':'Enter a valid 10-digit Indian mobile number');
   if(p.needsShipping){
     ok&=err('a',$('a').value.trim()?'':'Please enter your delivery address');
     ok&=err('z',/^\d{6}$/.test($('z').value.trim())?'':'Enter a 6-digit pin code');
@@ -594,7 +691,7 @@ $('f').addEventListener('submit',async e=>{
       quantity:qty,
       customerName:$('n').value.trim(),
       email:$('e').value.trim(),
-      phone:$('p').value.replace(/\D/g,''),
+      phone:phoneDigits,
       address:p.needsShipping?$('a').value.trim():'',
       pincode:p.needsShipping?$('z').value.trim():'',
       paymentMethod:$('pay').value
@@ -612,8 +709,10 @@ $('f').addEventListener('submit',async e=>{
     $('confirm-view').hidden=false;
     $('f').reset();
   }catch(ex){
-    err('z',ex.message||'Could not place order. Please try again.');
-    if(!p.needsShipping) err('p',ex.message||'Could not place order. Please try again.');
+    const box=$('form-error');
+    box.textContent=ex.message||'Could not place your order. Please check your connection and try again.';
+    box.classList.add('show');
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
   }finally{
     btn.disabled=false;
     btn.textContent=prevTxt;
@@ -679,7 +778,7 @@ $('news-form').onsubmit=async e=>{
   const res=await PausaStore.addSubscriber($('news-email').value);
   if(!res.ok){msg.style.color='#ff6b6b';msg.textContent=res.error;return;}
   msg.style.color='var(--green)';
-  msg.textContent=res.duplicate?'You are already on the list!':'Saved! Check your inbox soon.';
+  msg.textContent=res.duplicate?'You are already on the list!':'Saved! We will email your free sample to this address.';
   $('news-email').value='';
 };
 
@@ -709,6 +808,66 @@ new IntersectionObserver(([x])=>{seen=x.isIntersecting;bar.classList.toggle('on'
 addEventListener('scroll',()=>bar.classList.toggle('on',!seen&&scrollY>500&&!d.open&&!td.open),{passive:true});
 d.addEventListener('close',()=>bar.classList.toggle('on',!seen&&scrollY>500));
 td.addEventListener('close',()=>bar.classList.toggle('on',!seen&&scrollY>500));
+
+
+// Interactive prompt + private mini-journal
+const PROMPTS=[
+  'What is one small thing that went right today?',
+  'What are you carrying in your mind that you can put down for ten minutes?',
+  'Write a kind note to yourself, exactly as you are today.',
+  'What would a slower, simpler version of tomorrow look like?',
+  'Name three things your body did for you today. Thank it for one.',
+  'What is a question you have been avoiding? Write around it gently.',
+  'Describe a place where you feel calm. What makes it feel that way?',
+  'What did you learn recently that you do not want to forget?'
+];
+let promptIndex=Math.floor(Math.random()*PROMPTS.length);
+function showPrompt(){$('prompt-text').textContent=PROMPTS[promptIndex];}
+showPrompt();
+$('prompt-next').onclick=()=>{promptIndex=(promptIndex+1)%PROMPTS.length;showPrompt();$('write-box').focus();};
+
+const writeBox=$('write-box');
+try{writeBox.value=localStorage.getItem('pausa-entry')||'';}catch(e){}
+function updateWords(){
+  const words=writeBox.value.trim()?writeBox.value.trim().split(/\s+/).length:0;
+  $('word-count').textContent=words+(words===1?' word':' words');
+}
+updateWords();
+writeBox.addEventListener('input',()=>{
+  updateWords();
+  try{localStorage.setItem('pausa-entry',writeBox.value);$('save-state').textContent='Saved on this device';}catch(e){$('save-state').textContent='Could not autosave in this browser';}
+});
+$('clear-entry').onclick=()=>{
+  if(writeBox.value && !confirm('Clear your entry on this device?'))return;
+  writeBox.value='';updateWords();
+  try{localStorage.removeItem('pausa-entry');}catch(e){}
+  $('save-state').textContent='Cleared';
+  writeBox.focus();
+};
+$('download-entry').onclick=()=>{
+  const text='Pausa — '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'\n\nPrompt: '+PROMPTS[promptIndex]+'\n\n'+(writeBox.value.trim()||'(blank page — and that is okay too)')+'\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download='pausa-entry.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+// Ten-minute timer
+let secondsLeft=600,timerId=null;
+function drawTimer(){
+  $('timer').textContent=String(Math.floor(secondsLeft/60)).padStart(2,'0')+':'+String(secondsLeft%60).padStart(2,'0');
+  $('timer-toggle').textContent=timerId?'Pause timer':(secondsLeft<600&&secondsLeft>0?'Resume timer':'Start timer');
+}
+drawTimer();
+$('timer-toggle').onclick=()=>{
+  if(timerId){clearInterval(timerId);timerId=null;drawTimer();return;}
+  if(secondsLeft<=0)secondsLeft=600;
+  timerId=setInterval(()=>{
+    secondsLeft=Math.max(0,secondsLeft-1);drawTimer();
+    if(secondsLeft===0){clearInterval(timerId);timerId=null;drawTimer();$('save-state').textContent='Ten quiet minutes complete. Well done.';}
+  },1000);
+  drawTimer();
+};
+$('timer-reset').onclick=()=>{clearInterval(timerId);timerId=null;secondsLeft=600;drawTimer();};
 
 refreshPage();
 </script>

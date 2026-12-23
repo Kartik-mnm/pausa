@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111111"/>
+  <circle cx="180" cy="150" r="260" fill="#fce94a" opacity="0.16"/>
+  <circle cx="1050" cy="520" r="300" fill="#e8262b" opacity="0.18"/>
+  <circle cx="110" cy="108" r="14" fill="#e8262b"/>
+  <text x="140" y="128" font-family="Georgia, serif" font-style="italic" font-size="54" fill="#f5f5f5">Pausa</text>
+  <text x="110" y="300" font-family="Georgia, serif" font-size="92" fill="#f5f5f5">Ten quiet minutes,</text>
+  <text x="110" y="405" font-family="Georgia, serif" font-style="italic" font-size="92" fill="#fce94a">every day.</text>
+  <text x="112" y="485" font-family="Arial, sans-serif" font-size="34" fill="#b3b3b3">90 daily prompts · Soft copy ₹499 · Hardcopy ₹1,499</text>
+  <rect x="110" y="525" width="250" height="58" rx="10" fill="#fce94a"/>
+  <text x="145" y="563" font-family="Arial, sans-serif" font-weight="bold" font-size="26" fill="#111111">Start journaling</text>
+</svg>

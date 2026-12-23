@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Policies — Pausa</title>
 <meta name="description" content="Privacy Policy, Refund & Cancellation Policy, Shipping Policy, and Terms & Conditions for Pausa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111;--ink:#f5f5f5;--mute:#b3b3b3;--card:#1c1c1c;--line:#303030;--y:#fce94a;--red:#e8262b}
@@ -59,9 +61,9 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute);padding
     <ul>
       <li><strong>Order details:</strong> Full name, email address, 10-digit phone number, and (for Hardcopy orders) delivery address and pin code.</li>
       <li><strong>Newsletter / sample signups:</strong> Email address submitted voluntarily on our landing page.</li>
-      <li><strong>Payments:</strong> Online payments are processed securely through our payment gateway partner (e.g., Razorpay). We do not store card numbers, CVVs, or UPI PINs on our servers.</li>
+      <li><strong>Payments:</strong> When online payment is enabled, payments are processed through our payment gateway partner. We do not store card numbers, CVVs, or UPI PINs on our servers. Until then, we will contact you after you place an order to confirm payment.</li>
     </ul>
-    <p>We never sell or rent your personal information. Order details are shared only with our shipping partner (Shiprocket) and email delivery provider to fulfill your purchase.</p>
+    <p>We never sell or rent your personal information. Order details are shared only with our shipping and email delivery partners to fulfill your purchase.</p>
     <p class="note">To request correction or deletion of your data, contact <a id="c-email-1" href="mailto:hello@pausajournal.in" style="color:var(--y)">hello@pausajournal.in</a>.</p>
   </section>
 
@@ -79,8 +81,8 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute);padding
   <section id="shipping">
     <h2>3. Shipping Policy</h2>
     <ul>
-      <li><strong>Service area:</strong> Pan-India delivery via our courier partner, <strong>Shiprocket</strong>.</li>
-      <li><strong>Soft copy delivery:</strong> Sent digitally to your email address immediately after successful online payment.</li>
+      <li><strong>Service area:</strong> Pan-India delivery via our courier partner.</li>
+      <li><strong>Soft copy delivery:</strong> Sent digitally to your email address after payment confirmation.</li>
       <li><strong>Hardcopy dispatch time:</strong> Orders are processed and dispatched within <strong>1–2 business days</strong> (excluding Sundays and public holidays).</li>
       <li><strong>Estimated delivery time:</strong> Typically <strong>4–7 business days</strong> after dispatch depending on your pin code and courier availability.</li>
       <li><strong>Order tracking:</strong> Tracking updates are shared via email once shipped. You can also check status anytime using the <strong>Track order</strong> tool on our website.</li>
@@ -91,11 +93,10 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute);padding
     <h2>4. Terms &amp; Conditions</h2>
     <ul>
       <li><strong>Products &amp; pricing:</strong> All prices are listed in Indian Rupees (INR) and are subject to change before an order is confirmed.</li>
-      <li><strong>Online-only payments:</strong> All orders must be prepaid online via supported methods (UPI, debit/credit cards, or Net Banking). Cash on Delivery is not offered.</li>
+      <li><strong>Online-only payments:</strong> Orders are confirmed after payment through supported methods (UPI, debit/credit cards, or Net Banking). Cash on Delivery is not offered.</li>
       <li><strong>Copyright &amp; personal use:</strong> All prompts, layout, and content inside the Pausa journal (digital and printed) are for personal use only and may not be resold, redistributed, or copied commercially without written permission.</li>
-      <li><strong>Contact &amp; support:</strong> For any order or policy questions, reach us at <a id="c-email-2" href="mailto:hello@pausajournal.in" style="color:var(--y)">hello@pausajournal.in</a> or <a id="c-phone" href="tel:+919876543210" style="color:var(--y)">+91 98765 43210</a>.</li>
+      <li><strong>Contact &amp; support:</strong> For any order or policy questions, reach us at <a id="c-email-2" href="mailto:hello@pausajournal.in" style="color:var(--y)">hello@pausajournal.in</a> or <a id="c-phone" href="#" style="color:var(--y)" hidden></a>.</li>
     </ul>
-    <p class="note">Note for client handover: Please review and confirm business address, GST details (if applicable), and exact dispatch/refund timelines before enabling live payments.</p>
   </section>
 </main>
 
@@ -122,8 +123,12 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       el.href = 'mailto:' + s.email;
     });
     const ph = document.getElementById('c-phone');
-    ph.textContent = s.phone;
-    ph.href = 'tel:' + s.phone.replace(/[^+\d]/g, '');
+    if (!s.phone || s.phone.replace(/\D/g, '').endsWith('9876543210')) {
+      ph.hidden = true;
+    } else {
+      ph.textContent = s.phone;
+      ph.href = 'tel:' + s.phone.replace(/[^+\d]/g, '');
+    }
   } catch (e) {}
 })();
 </script>
